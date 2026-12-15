@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:teaching/models/category_item.dart';
 import 'package:teaching/models/product.dart';
+import 'package:teaching/theme.dart';
 import 'package:teaching/widgets/category_header.dart';
+import 'package:teaching/widgets/price_tag.dart';
 import 'package:teaching/widgets/custom_app_bar.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -77,15 +79,29 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: CustomAppBar(),
       body: CustomScrollView(
         slivers: [
-          SliverToBoxAdapter(child: CategoryHeader(categories: _categories)),
+          SliverToBoxAdapter(
+            child: DecoratedBox(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [shopMint, Colors.white],
+                ),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: CategoryHeader(categories: _categories),
+              ),
+            ),
+          ),
           SliverPadding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(8),
             sliver: SliverGrid.builder(
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
-                mainAxisSpacing: 16,
-                crossAxisSpacing: 16,
-                childAspectRatio: 0.8,
+                mainAxisSpacing: 8,
+                crossAxisSpacing: 8,
+                childAspectRatio: 0.66,
               ),
               itemCount: _products.length,
               itemBuilder: (context, index) =>
@@ -97,7 +113,7 @@ class _HomeScreenState extends State<HomeScreen> {
       bottomNavigationBar: BottomNavigationBar(
         backgroundColor: Colors.white,
         type: BottomNavigationBarType.fixed,
-        selectedItemColor: Colors.green,
+        selectedItemColor: shopGreen,
         items: [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(
@@ -123,24 +139,78 @@ class _GridItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: () => Navigator.pushNamed(context, '/product', arguments: product),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: Image.network(
-              product.image,
-              fit: BoxFit.cover,
-              width: double.infinity,
+    return Card(
+      margin: EdgeInsets.zero,
+      color: Colors.white,
+      elevation: 1,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      child: InkWell(
+        onTap: () =>
+            Navigator.pushNamed(context, '/product', arguments: product),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.network(product.image, fit: BoxFit.cover),
+                  if (product.discount > 0)
+                    Positioned(
+                      top: 0,
+                      right: 0,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 2,
+                        ),
+                        decoration: const BoxDecoration(
+                          color: shopRed,
+                          borderRadius: BorderRadius.only(
+                            bottomLeft: Radius.circular(8),
+                          ),
+                        ),
+                        child: Text(
+                          '-${product.discount}%',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
             ),
-          ),
-          Text(product.title, maxLines: 1, overflow: TextOverflow.ellipsis),
-          Text(
-            '\$${product.price.toStringAsFixed(2)}',
-            style: const TextStyle(fontWeight: FontWeight.bold),
-          ),
-        ],
+            Padding(
+              padding: const EdgeInsets.all(8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 2,
+                children: [
+                  Text(
+                    product.title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  PriceTag(product: product),
+                  Row(
+                    spacing: 4,
+                    children: [
+                      const Icon(Icons.star, size: 16, color: Colors.amber),
+                      Text('${product.rating}'),
+                      Text(
+                        '•  ${product.sold} terjual',
+                        style: const TextStyle(color: Colors.grey),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

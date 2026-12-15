@@ -6,6 +6,7 @@ import 'package:teaching/screens/checkout_screen.dart';
 import 'package:teaching/screens/home_screen.dart';
 import 'package:teaching/screens/order_success_screen.dart';
 import 'package:teaching/screens/product_detail_screen.dart';
+import 'package:teaching/theme.dart';
 
 void main() {
   runApp(const ProviderScope(child: MyApp()));
@@ -18,7 +19,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter Demo',
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.green)),
+      theme: shopTheme,
       initialRoute: '/',
       routes: {
         '/': (_) => const HomeScreen(),

@@ -3,142 +3,202 @@
     {
       "id": 1,
       "title": "Smart Lamp",
-      "price": 99.16,
+      "price": 288000,
       "description": "A smart lamp for everyday use.",
-      "image": "https://picsum.photos/seed/product-1/400/400"
+      "image": "https://picsum.photos/seed/product-1/400/400",
+      "discount": 0,
+      "rating": 4.9,
+      "sold": 242
     },
     {
       "id": 2,
-      "title": "Smart Mug",
-      "price": 87.66,
-      "description": "A smart mug for everyday use.",
-      "image": "https://picsum.photos/seed/product-2/400/400"
+      "title": "Cozy Lamp",
+      "price": 43000,
+      "description": "A cozy lamp for everyday use.",
+      "image": "https://picsum.photos/seed/product-2/400/400",
+      "discount": 35,
+      "rating": 4.4,
+      "sold": 282
     },
     {
       "id": 3,
-      "title": "Cozy Lamp",
-      "price": 20.73,
-      "description": "A cozy lamp for everyday use.",
-      "image": "https://picsum.photos/seed/product-3/400/400"
+      "title": "Smart Headphones",
+      "price": 377000,
+      "description": "A smart headphones for everyday use.",
+      "image": "https://picsum.photos/seed/product-3/400/400",
+      "discount": 0,
+      "rating": 4.8,
+      "sold": 243
     },
     {
       "id": 4,
-      "title": "Pro Backpack",
-      "price": 86.87,
-      "description": "A pro backpack for everyday use.",
-      "image": "https://picsum.photos/seed/product-4/400/400"
+      "title": "Mini Watch",
+      "price": 450000,
+      "description": "A mini watch for everyday use.",
+      "image": "https://picsum.photos/seed/product-4/400/400",
+      "discount": 0,
+      "rating": 5.0,
+      "sold": 77
     },
     {
       "id": 5,
-      "title": "Eco Lamp",
-      "price": 48.39,
-      "description": "A eco lamp for everyday use.",
-      "image": "https://picsum.photos/seed/product-5/400/400"
+      "title": "Pro Sneakers",
+      "price": 389000,
+      "description": "A pro sneakers for everyday use.",
+      "image": "https://picsum.photos/seed/product-5/400/400",
+      "discount": 0,
+      "rating": 4.1,
+      "sold": 81
     },
     {
       "id": 6,
-      "title": "Smart Watch",
-      "price": 87.04,
-      "description": "A smart watch for everyday use.",
-      "image": "https://picsum.photos/seed/product-6/400/400"
+      "title": "Pro Backpack",
+      "price": 164000,
+      "description": "A pro backpack for everyday use.",
+      "image": "https://picsum.photos/seed/product-6/400/400",
+      "discount": 22,
+      "rating": 4.7,
+      "sold": 304
     },
     {
       "id": 7,
-      "title": "Pro Lamp",
-      "price": 88.04,
-      "description": "A pro lamp for everyday use.",
-      "image": "https://picsum.photos/seed/product-7/400/400"
+      "title": "Cozy Sneakers",
+      "price": 375000,
+      "description": "A cozy sneakers for everyday use.",
+      "image": "https://picsum.photos/seed/product-7/400/400",
+      "discount": 32,
+      "rating": 4.6,
+      "sold": 372
     },
     {
       "id": 8,
-      "title": "Mini Watch",
-      "price": 34.67,
-      "description": "A mini watch for everyday use.",
-      "image": "https://picsum.photos/seed/product-8/400/400"
+      "title": "Pro Sneakers",
+      "price": 489000,
+      "description": "A pro sneakers for everyday use.",
+      "image": "https://picsum.photos/seed/product-8/400/400",
+      "discount": 0,
+      "rating": 4.5,
+      "sold": 49
     },
     {
       "id": 9,
-      "title": "Smart Watch",
-      "price": 34.84,
-      "description": "A smart watch for everyday use.",
-      "image": "https://picsum.photos/seed/product-9/400/400"
+      "title": "Classic Headphones",
+      "price": 263000,
+      "description": "A classic headphones for everyday use.",
+      "image": "https://picsum.photos/seed/product-9/400/400",
+      "discount": 0,
+      "rating": 5.0,
+      "sold": 223
     },
     {
       "id": 10,
-      "title": "Pro Sneakers",
-      "price": 12.48,
-      "description": "A pro sneakers for everyday use.",
-      "image": "https://picsum.photos/seed/product-10/400/400"
+      "title": "Cozy Mug",
+      "price": 225000,
+      "description": "A cozy mug for everyday use.",
+      "image": "https://picsum.photos/seed/product-10/400/400",
+      "discount": 29,
+      "rating": 4.9,
+      "sold": 179
     },
     {
       "id": 11,
-      "title": "Cozy Backpack",
-      "price": 36.11,
-      "description": "A cozy backpack for everyday use.",
-      "image": "https://picsum.photos/seed/product-11/400/400"
+      "title": "Pro Lamp",
+      "price": 218000,
+      "description": "A pro lamp for everyday use.",
+      "image": "https://picsum.photos/seed/product-11/400/400",
+      "discount": 26,
+      "rating": 5.0,
+      "sold": 468
     },
     {
       "id": 12,
-      "title": "Pro Backpack",
-      "price": 59.35,
-      "description": "A pro backpack for everyday use.",
-      "image": "https://picsum.photos/seed/product-12/400/400"
+      "title": "Classic Mug",
+      "price": 320000,
+      "description": "A classic mug for everyday use.",
+      "image": "https://picsum.photos/seed/product-12/400/400",
+      "discount": 15,
+      "rating": 4.5,
+      "sold": 493
     },
     {
       "id": 13,
-      "title": "Classic Mug",
-      "price": 87.45,
-      "description": "A classic mug for everyday use.",
-      "image": "https://picsum.photos/seed/product-13/400/400"
+      "title": "Pro Lamp",
+      "price": 301000,
+      "description": "A pro lamp for everyday use.",
+      "image": "https://picsum.photos/seed/product-13/400/400",
+      "discount": 0,
+      "rating": 5.0,
+      "sold": 108
     },
     {
       "id": 14,
-      "title": "Pro Watch",
-      "price": 73.5,
-      "description": "A pro watch for everyday use.",
-      "image": "https://picsum.photos/seed/product-14/400/400"
+      "title": "Cozy Lamp",
+      "price": 146000,
+      "description": "A cozy lamp for everyday use.",
+      "image": "https://picsum.photos/seed/product-14/400/400",
+      "discount": 0,
+      "rating": 4.1,
+      "sold": 246
     },
     {
       "id": 15,
       "title": "Cozy Sneakers",
-      "price": 74.71,
+      "price": 55000,
       "description": "A cozy sneakers for everyday use.",
-      "image": "https://picsum.photos/seed/product-15/400/400"
+      "image": "https://picsum.photos/seed/product-15/400/400",
+      "discount": 0,
+      "rating": 4.1,
+      "sold": 210
     },
     {
       "id": 16,
-      "title": "Cozy Lamp",
-      "price": 82.84,
-      "description": "A cozy lamp for everyday use.",
-      "image": "https://picsum.photos/seed/product-16/400/400"
+      "title": "Smart Backpack",
+      "price": 160000,
+      "description": "A smart backpack for everyday use.",
+      "image": "https://picsum.photos/seed/product-16/400/400",
+      "discount": 0,
+      "rating": 4.6,
+      "sold": 446
     },
     {
       "id": 17,
-      "title": "Smart Mug",
-      "price": 25.96,
-      "description": "A smart mug for everyday use.",
-      "image": "https://picsum.photos/seed/product-17/400/400"
+      "title": "Classic Backpack",
+      "price": 319000,
+      "description": "A classic backpack for everyday use.",
+      "image": "https://picsum.photos/seed/product-17/400/400",
+      "discount": 7,
+      "rating": 4.6,
+      "sold": 367
     },
     {
       "id": 18,
-      "title": "Classic Headphones",
-      "price": 91.08,
-      "description": "A classic headphones for everyday use.",
-      "image": "https://picsum.photos/seed/product-18/400/400"
+      "title": "Pro Mug",
+      "price": 292000,
+      "description": "A pro mug for everyday use.",
+      "image": "https://picsum.photos/seed/product-18/400/400",
+      "discount": 22,
+      "rating": 4.8,
+      "sold": 120
     },
     {
       "id": 19,
-      "title": "Smart Mug",
-      "price": 81.46,
-      "description": "A smart mug for everyday use.",
-      "image": "https://picsum.photos/seed/product-19/400/400"
+      "title": "Classic Mug",
+      "price": 13000,
+      "description": "A classic mug for everyday use.",
+      "image": "https://picsum.photos/seed/product-19/400/400",
+      "discount": 0,
+      "rating": 4.9,
+      "sold": 274
     },
     {
       "id": 20,
-      "title": "Cozy Mug",
-      "price": 79.0,
-      "description": "A cozy mug for everyday use.",
-      "image": "https://picsum.photos/seed/product-20/400/400"
+      "title": "Classic Headphones",
+      "price": 218000,
+      "description": "A classic headphones for everyday use.",
+      "image": "https://picsum.photos/seed/product-20/400/400",
+      "discount": 0,
+      "rating": 4.4,
+      "sold": 79
     }
   ],
   "total": 20

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:teaching/providers/cart.dart';
+import 'package:teaching/theme.dart';
 
 class CheckoutScreen extends ConsumerStatefulWidget {
   const CheckoutScreen({super.key});
@@ -39,19 +40,22 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
     final date = _deliveryDate;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Checkout')),
+      appBar: AppBar(title: const Text('Pengiriman')),
       body: ListView(
         children: [
           ListTile(
-            title: const Text('Total'),
-            trailing: Text('\$${total.toStringAsFixed(2)}'),
+            title: const Text('Total belanja'),
+            trailing: Text(
+              rupiah(total),
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            ),
           ),
           ListTile(
             leading: const Icon(Icons.calendar_month),
-            title: const Text('Delivery date'),
+            title: const Text('Tanggal kirim'),
             subtitle: Text(
               date == null
-                  ? 'Pick a date'
+                  ? 'Pilih tanggal'
                   : MaterialLocalizations.of(context).formatMediumDate(date),
             ),
             onTap: _pickDate,
@@ -63,7 +67,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
           padding: const EdgeInsets.all(16),
           child: FilledButton(
             onPressed: date == null ? null : _placeOrder,
-            child: const Text('Place order'),
+            child: const Text('Bayar'),
           ),
         ),
       ),

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:teaching/models/product.dart';
 import 'package:teaching/providers/cart.dart';
+import 'package:teaching/theme.dart';
 
 void main() {
   test('cart adds, counts, totals and removes', () {
@@ -28,5 +29,12 @@ void main() {
     final product = Product.random(7);
     final copy = Product.fromJson(product.toJson());
     expect(copy.toJson(), product.toJson());
+  });
+
+  test('rupiah formats with dots', () {
+    expect(rupiah(0), 'Rp0');
+    expect(rupiah(999), 'Rp999');
+    expect(rupiah(60000), 'Rp60.000');
+    expect(rupiah(108199000), 'Rp108.199.000');
   });
 }

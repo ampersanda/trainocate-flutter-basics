@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:teaching/models/product.dart';
 import 'package:teaching/providers/cart.dart';
 import 'package:teaching/widgets/cart_button.dart';
+import 'package:teaching/widgets/price_tag.dart';
 
 class ProductDetailScreen extends ConsumerWidget {
   const ProductDetailScreen({super.key, required this.product});
@@ -17,7 +18,7 @@ class ProductDetailScreen extends ConsumerWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const ListTile(title: Text('How many?')),
+            const ListTile(title: Text('Berapa banyak?')),
             for (var n = 1; n <= 5; n++)
               ListTile(
                 title: Text('$n'),
@@ -36,9 +37,10 @@ class ProductDetailScreen extends ConsumerWidget {
     ref.read(cartProvider.notifier).add(product, quantity);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('$quantity x ${product.title} added'),
+        persist: false,
+        content: Text('$quantity x ${product.title} masuk keranjang'),
         action: SnackBarAction(
-          label: 'View cart',
+          label: 'Lihat',
           onPressed: () => Navigator.pushNamed(context, '/cart'),
         ),
       ),
@@ -61,14 +63,23 @@ class ProductDetailScreen extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 8,
               children: [
+                PriceTag(product: product, fontSize: 26),
                 Text(
                   product.title,
-                  style: Theme.of(context).textTheme.headlineSmall,
-                ),
-                Text(
-                  '\$${product.price.toStringAsFixed(2)}',
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
+                Row(
+                  spacing: 4,
+                  children: [
+                    const Icon(Icons.star, size: 18, color: Colors.amber),
+                    Text('${product.rating}'),
+                    Text(
+                      '•  ${product.sold} terjual',
+                      style: const TextStyle(color: Colors.grey),
+                    ),
+                  ],
+                ),
+                const Divider(height: 24),
                 Text(product.description),
               ],
             ),
@@ -78,10 +89,9 @@ class ProductDetailScreen extends ConsumerWidget {
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
-          child: FilledButton.icon(
+          child: FilledButton(
             onPressed: () => _addToCart(context, ref),
-            icon: const Icon(Icons.add_shopping_cart),
-            label: const Text('Add to cart'),
+            child: const Text('+ Keranjang'),
           ),
         ),
       ),

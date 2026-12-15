@@ -14,16 +14,16 @@ class OrderSuccessScreen extends StatelessWidget {
           spacing: 16,
           children: [
             const Icon(Icons.check_circle, size: 96, color: Colors.green),
-            const Text('Order placed!'),
+            const Text('Pesanan dibuat!'),
             if (date != null)
               Text(
-                'Arrives ${MaterialLocalizations.of(context).formatMediumDate(date)}',
+                'Tiba ${MaterialLocalizations.of(context).formatMediumDate(date)}',
               ),
             FilledButton(
               // Pop every route until Home is on top.
               onPressed: () =>
                   Navigator.popUntil(context, ModalRoute.withName('/')),
-              child: const Text('Back to shop'),
+              child: const Text('Kembali belanja'),
             ),
           ],
         ),
