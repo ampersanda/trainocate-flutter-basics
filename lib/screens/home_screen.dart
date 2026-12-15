@@ -167,7 +167,12 @@ class _GridItem extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  Image.network(product.image, fit: BoxFit.cover),
+                  // Same tag as on the detail page: Flutter flies the image
+                  // from this card to the top of the detail page.
+                  Hero(
+                    tag: 'product-${product.id}',
+                    child: Image.network(product.image, fit: BoxFit.cover),
+                  ),
                   if (product.discount > 0)
                     Positioned(
                       top: 0,

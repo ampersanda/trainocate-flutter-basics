@@ -56,7 +56,10 @@ class ProductDetailScreen extends ConsumerWidget {
         children: [
           AspectRatio(
             aspectRatio: 1,
-            child: Image.network(product.image, fit: BoxFit.cover),
+            child: Hero(
+              tag: 'product-${product.id}',
+              child: Image.network(product.image, fit: BoxFit.cover),
+            ),
           ),
           Padding(
             padding: const EdgeInsets.all(16),
