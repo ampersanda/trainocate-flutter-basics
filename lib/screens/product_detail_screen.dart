@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_ionicons/flutter_ionicons.dart';
 import 'package:teaching/models/product.dart';
 import 'package:teaching/providers/cart.dart';
+import 'package:teaching/theme.dart';
 import 'package:teaching/widgets/cart_button.dart';
 import 'package:teaching/widgets/price_tag.dart';
 
@@ -54,13 +55,7 @@ class ProductDetailScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(product.title), actions: const [CartButton()]),
       body: ListView(
         children: [
-          AspectRatio(
-            aspectRatio: 1,
-            child: Hero(
-              tag: 'product-${product.id}',
-              child: Image.network(product.image, fit: BoxFit.cover),
-            ),
-          ),
+          AspectRatio(aspectRatio: 1, child: _LikeablePhoto(product: product)),
           Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -98,6 +93,46 @@ class ProductDetailScreen extends ConsumerWidget {
             child: const Text('+ Keranjang'),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Double-tap the photo to like it, like on Instagram.
+class _LikeablePhoto extends StatefulWidget {
+  const _LikeablePhoto({required this.product});
+
+  final Product product;
+
+  @override
+  State<_LikeablePhoto> createState() => _LikeablePhotoState();
+}
+
+class _LikeablePhotoState extends State<_LikeablePhoto> {
+  bool _liked = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onDoubleTap: () => setState(() => _liked = !_liked),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Hero(
+            tag: 'product-${widget.product.id}',
+            child: Image.network(widget.product.image, fit: BoxFit.cover),
+          ),
+          Positioned(
+            right: 16,
+            bottom: 16,
+            child: AnimatedScale(
+              scale: _liked ? 1 : 0,
+              duration: const Duration(milliseconds: 200),
+              curve: Curves.easeOutBack,
+              child: const Icon(Ionicons.heart, color: shopRed, size: 40),
+            ),
+          ),
+        ],
       ),
     );
   }
