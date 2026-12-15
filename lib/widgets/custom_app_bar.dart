@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_ionicons/flutter_ionicons.dart';
 import 'package:teaching/theme.dart';
 import 'package:teaching/widgets/cart_button.dart';
 import 'package:teaching/widgets/icon_with_badge.dart';
@@ -25,7 +26,10 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                   hintText: 'weighted blanket',
                 ),
               ),
-              IconWithBadge(icon: Icon(Icons.message), count: 14),
+              IconWithBadge(
+                icon: Icon(Ionicons.chatbubble_ellipses_outline),
+                count: 14,
+              ),
               const CartButton(),
             ],
           ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_ionicons/flutter_ionicons.dart';
 import 'package:teaching/theme.dart';
 
 class SearchBarHeader extends StatelessWidget {
@@ -25,7 +26,12 @@ class SearchBarHeader extends StatelessWidget {
       ),
       child: Stack(
         children: [
-          Positioned(top: 0, bottom: 0, left: 8, child: Icon(Icons.search)),
+          Positioned(
+            top: 0,
+            bottom: 0,
+            left: 8,
+            child: Icon(Ionicons.search_outline),
+          ),
           TextField(
             controller: controller,
             decoration: InputDecoration(
@@ -44,7 +50,7 @@ class SearchBarHeader extends StatelessWidget {
                 if (onCameraPressed != null)
                   GestureDetector(
                     onTap: onCameraPressed,
-                    child: Icon(Icons.camera_alt),
+                    child: Icon(Ionicons.camera_outline),
                   ),
                 InkWell(
                   onTap: onSearchPressed,

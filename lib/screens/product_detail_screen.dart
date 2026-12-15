@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_ionicons/flutter_ionicons.dart';
 import 'package:teaching/models/product.dart';
 import 'package:teaching/providers/cart.dart';
 import 'package:teaching/widgets/cart_button.dart';
@@ -71,7 +72,7 @@ class ProductDetailScreen extends ConsumerWidget {
                 Row(
                   spacing: 4,
                   children: [
-                    const Icon(Icons.star, size: 18, color: Colors.amber),
+                    const Icon(Ionicons.star, size: 18, color: Colors.amber),
                     Text('${product.rating}'),
                     Text(
                       '•  ${product.sold} terjual',

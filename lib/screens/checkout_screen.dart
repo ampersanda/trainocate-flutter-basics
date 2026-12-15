@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_ionicons/flutter_ionicons.dart';
 import 'package:teaching/providers/cart.dart';
 import 'package:teaching/theme.dart';
 
@@ -51,7 +52,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
             ),
           ),
           ListTile(
-            leading: const Icon(Icons.calendar_month),
+            leading: const Icon(Ionicons.calendar_outline),
             title: const Text('Tanggal kirim'),
             subtitle: Text(
               date == null

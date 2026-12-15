@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_ionicons/flutter_ionicons.dart';
 
 class OrderSuccessScreen extends StatelessWidget {
   const OrderSuccessScreen({super.key});
@@ -13,7 +14,11 @@ class OrderSuccessScreen extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           spacing: 16,
           children: [
-            const Icon(Icons.check_circle, size: 96, color: Colors.green),
+            const Icon(
+              Ionicons.checkmark_circle,
+              size: 96,
+              color: Colors.green,
+            ),
             const Text('Pesanan dibuat!'),
             if (date != null)
               Text(

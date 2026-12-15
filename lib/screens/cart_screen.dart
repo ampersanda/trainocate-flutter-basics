@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_ionicons/flutter_ionicons.dart';
 import 'package:teaching/models/product.dart';
 import 'package:teaching/providers/cart.dart';
 import 'package:teaching/theme.dart';
@@ -183,13 +184,15 @@ class _QuantityBox extends StatelessWidget {
           IconButton(
             visualDensity: VisualDensity.compact,
             onPressed: onMinus,
-            icon: Icon(quantity == 1 ? Icons.delete_outline : Icons.remove),
+            icon: Icon(
+              quantity == 1 ? Ionicons.trash_outline : Ionicons.remove,
+            ),
           ),
           Text('$quantity', style: const TextStyle(fontSize: 16)),
           IconButton(
             visualDensity: VisualDensity.compact,
             onPressed: onPlus,
-            icon: const Icon(Icons.add),
+            icon: const Icon(Ionicons.add),
           ),
         ],
       ),

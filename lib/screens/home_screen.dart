@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_ionicons/flutter_ionicons.dart';
 import 'package:teaching/models/category_item.dart';
 import 'package:teaching/models/product.dart';
 import 'package:teaching/theme.dart';
@@ -115,17 +116,28 @@ class _HomeScreenState extends State<HomeScreen> {
         type: BottomNavigationBarType.fixed,
         selectedItemColor: shopGreen,
         items: [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(
-            icon: Icon(Icons.video_call_outlined),
+            // Outline when idle, filled when selected.
+            icon: Icon(Ionicons.home_outline),
+            activeIcon: Icon(Ionicons.home),
+            label: 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Ionicons.play_circle_outline),
             label: 'Feed',
           ),
-          BottomNavigationBarItem(icon: Icon(Icons.star), label: 'PLUS'),
           BottomNavigationBarItem(
-            icon: Icon(Icons.receipt),
+            icon: Icon(Ionicons.flash_outline),
+            label: 'PLUS',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Ionicons.receipt_outline),
             label: 'Transaksi',
           ),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Akun'),
+          BottomNavigationBarItem(
+            icon: Icon(Ionicons.person_outline),
+            label: 'Akun',
+          ),
         ],
       ),
     );
@@ -198,7 +210,7 @@ class _GridItem extends StatelessWidget {
                   Row(
                     spacing: 4,
                     children: [
-                      const Icon(Icons.star, size: 16, color: Colors.amber),
+                      const Icon(Ionicons.star, size: 16, color: Colors.amber),
                       Text('${product.rating}'),
                       Text(
                         '•  ${product.sold} terjual',
