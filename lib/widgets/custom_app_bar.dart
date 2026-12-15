@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:teaching/widgets/cart_button.dart';
 import 'package:teaching/widgets/icon_with_badge.dart';
 import 'package:teaching/widgets/search_bar_header.dart';
 
@@ -22,7 +23,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               ),
             ),
             IconWithBadge(icon: Icon(Icons.message), count: 14),
-            IconWithBadge(icon: Icon(Icons.add_shopping_cart), count: 11),
+            const CartButton(),
           ],
         ),
       ),
