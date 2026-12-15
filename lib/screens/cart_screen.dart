@@ -10,11 +10,7 @@ class CartScreen extends ConsumerWidget {
   const CartScreen({super.key});
 
   /// Dialog that returns true or false through Navigator.pop.
-  Future<void> _confirmRemove(
-    BuildContext context,
-    WidgetRef ref,
-    Product product,
-  ) async {
+  Future<bool> _confirmRemove(BuildContext context, Product product) async {
     final remove = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -32,7 +28,7 @@ class CartScreen extends ConsumerWidget {
         ],
       ),
     );
-    if (remove ?? false) ref.read(cartProvider.notifier).remove(product);
+    return remove ?? false;
   }
 
   @override
@@ -51,12 +47,33 @@ class CartScreen extends ConsumerWidget {
                   const Divider(thickness: 8, color: Color(0xFFF0F3F7)),
               itemBuilder: (context, i) {
                 final MapEntry(key: product, value: quantity) = cart[i];
-                return _CartRow(
-                  product: product,
-                  quantity: quantity,
-                  onRemove: () => _confirmRemove(context, ref, product),
-                  onChange: (delta) =>
-                      ref.read(cartProvider.notifier).add(product, delta),
+                // Swipe right to left to remove. The same dialog asks first.
+                return Dismissible(
+                  key: ValueKey(product.id),
+                  direction: DismissDirection.endToStart,
+                  background: Container(
+                    color: shopRed,
+                    alignment: Alignment.centerRight,
+                    padding: const EdgeInsets.only(right: 24),
+                    child: const Icon(
+                      Ionicons.trash_outline,
+                      color: Colors.white,
+                    ),
+                  ),
+                  confirmDismiss: (_) => _confirmRemove(context, product),
+                  onDismissed: (_) =>
+                      ref.read(cartProvider.notifier).remove(product),
+                  child: _CartRow(
+                    product: product,
+                    quantity: quantity,
+                    onRemove: () async {
+                      if (await _confirmRemove(context, product)) {
+                        ref.read(cartProvider.notifier).remove(product);
+                      }
+                    },
+                    onChange: (delta) =>
+                        ref.read(cartProvider.notifier).add(product, delta),
+                  ),
                 );
               },
             ),
