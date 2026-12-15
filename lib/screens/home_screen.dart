@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:teaching/models/category_item.dart';
+import 'package:teaching/models/product.dart';
 import 'package:teaching/widgets/category_header.dart';
 import 'package:teaching/widgets/custom_app_bar.dart';
 
@@ -64,6 +65,12 @@ class _HomeScreenState extends State<HomeScreen> {
     ),
   ];
 
+  // Random each launch, stable while the app runs.
+  final List<Product> _products = List.generate(
+    20,
+    (i) => Product.random(i + 1),
+  );
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -80,9 +87,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 crossAxisSpacing: 16,
                 childAspectRatio: 0.8,
               ),
-              itemCount: _categories.length,
+              itemCount: _products.length,
               itemBuilder: (context, index) =>
-                  _GridItem(category: _categories[index]),
+                  _GridItem(product: _products[index]),
             ),
           ),
         ],
@@ -110,22 +117,27 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 
 class _GridItem extends StatelessWidget {
-  const _GridItem({required this.category});
+  const _GridItem({required this.product});
 
-  final CategoryItem category;
+  final Product product;
 
   @override
   Widget build(BuildContext context) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
           child: Image.network(
-            category.imageUrl,
+            product.image,
             fit: BoxFit.cover,
             width: double.infinity,
           ),
         ),
-        Text(category.text),
+        Text(product.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+        Text(
+          '\$${product.price.toStringAsFixed(2)}',
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
       ],
     );
   }
