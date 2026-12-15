@@ -123,22 +123,25 @@ class _GridItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          child: Image.network(
-            product.image,
-            fit: BoxFit.cover,
-            width: double.infinity,
+    return InkWell(
+      onTap: () => Navigator.pushNamed(context, '/product', arguments: product),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Image.network(
+              product.image,
+              fit: BoxFit.cover,
+              width: double.infinity,
+            ),
           ),
-        ),
-        Text(product.title, maxLines: 1, overflow: TextOverflow.ellipsis),
-        Text(
-          '\$${product.price.toStringAsFixed(2)}',
-          style: const TextStyle(fontWeight: FontWeight.bold),
-        ),
-      ],
+          Text(product.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+          Text(
+            '\$${product.price.toStringAsFixed(2)}',
+            style: const TextStyle(fontWeight: FontWeight.bold),
+          ),
+        ],
+      ),
     );
   }
 }

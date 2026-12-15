@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:teaching/models/product.dart';
 import 'package:teaching/screens/home_screen.dart';
+import 'package:teaching/screens/product_detail_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -13,7 +15,17 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.green)),
-      home: const HomeScreen(),
+      initialRoute: '/',
+      routes: {'/': (_) => const HomeScreen()},
+      // '/product' needs a Product, so it is built here from the arguments.
+      onGenerateRoute: (settings) {
+        if (settings.name != '/product') return null;
+        final product = settings.arguments! as Product;
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => ProductDetailScreen(product: product),
+        );
+      },
     );
   }
 }
