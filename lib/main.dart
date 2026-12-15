@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:teaching/models/product.dart';
 import 'package:teaching/screens/cart_screen.dart';
+import 'package:teaching/screens/checkout_screen.dart';
 import 'package:teaching/screens/home_screen.dart';
 import 'package:teaching/screens/product_detail_screen.dart';
 
@@ -21,6 +22,7 @@ class MyApp extends StatelessWidget {
       routes: {
         '/': (_) => const HomeScreen(),
         '/cart': (_) => const CartScreen(),
+        '/checkout': (_) => const CheckoutScreen(),
       },
       // '/product' needs a Product, so it is built here from the arguments.
       onGenerateRoute: (settings) {

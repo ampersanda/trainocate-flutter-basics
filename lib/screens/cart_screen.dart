@@ -61,7 +61,12 @@ class CartScreen extends ConsumerWidget {
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
-          child: Text('Total \$${total.toStringAsFixed(2)}'),
+          child: FilledButton(
+            onPressed: cart.isEmpty
+                ? null
+                : () => Navigator.pushNamed(context, '/checkout'),
+            child: Text('Checkout \$${total.toStringAsFixed(2)}'),
+          ),
         ),
       ),
     );

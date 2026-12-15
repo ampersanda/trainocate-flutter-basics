@@ -1,0 +1,69 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:teaching/providers/cart.dart';
+
+class CheckoutScreen extends ConsumerStatefulWidget {
+  const CheckoutScreen({super.key});
+
+  @override
+  ConsumerState<CheckoutScreen> createState() => _CheckoutScreenState();
+}
+
+class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
+  DateTime? _deliveryDate;
+
+  Future<void> _pickDate() async {
+    final now = DateTime.now();
+    final picked = await showDatePicker(
+      context: context,
+      firstDate: now.add(const Duration(days: 1)),
+      lastDate: now.add(const Duration(days: 30)),
+    );
+    if (picked != null) setState(() => _deliveryDate = picked);
+  }
+
+  void _placeOrder() {
+    ref.read(cartProvider.notifier).clear();
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text('Order placed!')));
+    Navigator.pop(context);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final total = ref.watch(cartTotalProvider);
+    final date = _deliveryDate;
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Checkout')),
+      body: ListView(
+        children: [
+          ListTile(
+            title: const Text('Total'),
+            trailing: Text('\$${total.toStringAsFixed(2)}'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.calendar_month),
+            title: const Text('Delivery date'),
+            subtitle: Text(
+              date == null
+                  ? 'Pick a date'
+                  : MaterialLocalizations.of(context).formatMediumDate(date),
+            ),
+            onTap: _pickDate,
+          ),
+        ],
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: FilledButton(
+            onPressed: date == null ? null : _placeOrder,
+            child: const Text('Place order'),
+          ),
+        ),
+      ),
+    );
+  }
+}
