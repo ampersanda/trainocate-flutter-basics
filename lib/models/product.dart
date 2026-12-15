@@ -15,6 +15,22 @@ class Product {
   final String description;
   final String image;
 
+  factory Product.fromJson(Map<String, dynamic> json) => Product(
+    id: json['id'] as int,
+    title: json['title'] as String,
+    price: (json['price'] as num).toDouble(),
+    description: json['description'] as String,
+    image: json['image'] as String,
+  );
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'title': title,
+    'price': price,
+    'description': description,
+    'image': image,
+  };
+
   static final _random = Random();
   static const _adjectives = ['Classic', 'Smart', 'Eco', 'Mini', 'Pro', 'Cozy'];
   static const _nouns = [

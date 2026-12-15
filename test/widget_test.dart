@@ -23,4 +23,10 @@ void main() {
     cart.remove(mug);
     expect(container.read(cartProvider), isEmpty);
   });
+
+  test('product JSON round trip', () {
+    final product = Product.random(7);
+    final copy = Product.fromJson(product.toJson());
+    expect(copy.toJson(), product.toJson());
+  });
 }
