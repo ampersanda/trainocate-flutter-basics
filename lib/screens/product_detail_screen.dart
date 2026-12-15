@@ -9,8 +9,29 @@ class ProductDetailScreen extends ConsumerWidget {
 
   final Product product;
 
-  void _addToCart(BuildContext context, WidgetRef ref) {
-    const quantity = 1;
+  /// Bottom sheet that returns the picked quantity through Navigator.pop.
+  Future<int?> _pickQuantity(BuildContext context) {
+    return showModalBottomSheet<int>(
+      context: context,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const ListTile(title: Text('How many?')),
+            for (var n = 1; n <= 5; n++)
+              ListTile(
+                title: Text('$n'),
+                onTap: () => Navigator.pop(context, n),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _addToCart(BuildContext context, WidgetRef ref) async {
+    final quantity = await _pickQuantity(context);
+    if (quantity == null || !context.mounted) return;
 
     ref.read(cartProvider.notifier).add(product, quantity);
     ScaffoldMessenger.of(context).showSnackBar(
