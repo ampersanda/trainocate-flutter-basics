@@ -160,6 +160,10 @@ class _GridItem extends StatelessWidget {
       child: InkWell(
         onTap: () =>
             Navigator.pushNamed(context, '/product', arguments: product),
+        // Touch and hold.
+        onLongPress: () => ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('${product.title} disimpan ke wishlist')),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
