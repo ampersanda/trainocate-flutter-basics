@@ -68,12 +68,12 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(),
-      body: Column(
-        children: [
-          CategoryHeader(categories: _categories),
-          Expanded(
-            child: GridView.builder(
-              padding: const EdgeInsets.all(16),
+      body: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(child: CategoryHeader(categories: _categories)),
+          SliverPadding(
+            padding: const EdgeInsets.all(16),
+            sliver: SliverGrid.builder(
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 mainAxisSpacing: 16,
