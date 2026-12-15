@@ -24,10 +24,13 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
 
   void _placeOrder() {
     ref.read(cartProvider.notifier).clear();
-    ScaffoldMessenger.of(
+    // Open /success and drop every route above Home, so Back goes to Home.
+    Navigator.pushNamedAndRemoveUntil(
       context,
-    ).showSnackBar(const SnackBar(content: Text('Order placed!')));
-    Navigator.pop(context);
+      '/success',
+      ModalRoute.withName('/'),
+      arguments: _deliveryDate,
+    );
   }
 
   @override

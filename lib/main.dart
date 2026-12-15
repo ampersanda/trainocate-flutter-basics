@@ -4,6 +4,7 @@ import 'package:teaching/models/product.dart';
 import 'package:teaching/screens/cart_screen.dart';
 import 'package:teaching/screens/checkout_screen.dart';
 import 'package:teaching/screens/home_screen.dart';
+import 'package:teaching/screens/order_success_screen.dart';
 import 'package:teaching/screens/product_detail_screen.dart';
 
 void main() {
@@ -23,6 +24,7 @@ class MyApp extends StatelessWidget {
         '/': (_) => const HomeScreen(),
         '/cart': (_) => const CartScreen(),
         '/checkout': (_) => const CheckoutScreen(),
+        '/success': (_) => const OrderSuccessScreen(),
       },
       // '/product' needs a Product, so it is built here from the arguments.
       onGenerateRoute: (settings) {
