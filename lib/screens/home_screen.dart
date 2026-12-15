@@ -68,32 +68,24 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(),
-      body: ListView.builder(
-        itemBuilder: (context, index) {
-          final i = index * 2;
-
-          if (index == 0) {
-            return Column(
-              children: [
-                CategoryHeader(categories: _categories),
-                Row(
-                  children: [
-                    _GridItem(category: _categories[i]),
-                    _GridItem(category: _categories[i + 1]),
-                  ],
-                ),
-              ],
-            );
-          }
-
-          return Row(
-            children: [
-              _GridItem(category: _categories[i]),
-              _GridItem(category: _categories[i + 1]),
-            ],
-          );
-        },
-        itemCount: (_categories.length / 2).ceil(),
+      body: Column(
+        children: [
+          CategoryHeader(categories: _categories),
+          Expanded(
+            child: GridView.builder(
+              padding: const EdgeInsets.all(16),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                mainAxisSpacing: 16,
+                crossAxisSpacing: 16,
+                childAspectRatio: 0.8,
+              ),
+              itemCount: _categories.length,
+              itemBuilder: (context, index) =>
+                  _GridItem(category: _categories[index]),
+            ),
+          ),
+        ],
       ),
       bottomNavigationBar: BottomNavigationBar(
         backgroundColor: Colors.white,
@@ -125,8 +117,16 @@ class _GridItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [Image.network(category.imageUrl), Text('${category.text}')],
+      children: [
+        Expanded(
+          child: Image.network(
+            category.imageUrl,
+            fit: BoxFit.cover,
+            width: double.infinity,
+          ),
+        ),
+        Text(category.text),
+      ],
     );
   }
 }
