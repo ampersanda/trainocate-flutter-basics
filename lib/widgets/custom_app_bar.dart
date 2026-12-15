@@ -1,0 +1,34 @@
+import 'package:flutter/material.dart';
+import 'package:teaching/widgets/icon_with_badge.dart';
+import 'package:teaching/widgets/search_bar_header.dart';
+
+class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
+  const CustomAppBar({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      bottom: false,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        child: Row(
+          spacing: 16,
+          children: [
+            Expanded(
+              child: SearchBarHeader(
+                onSearchPressed: () {},
+                onCameraPressed: null,
+                hintText: 'weighted blanket',
+              ),
+            ),
+            IconWithBadge(icon: Icon(Icons.message), count: 14),
+            IconWithBadge(icon: Icon(Icons.add_shopping_cart), count: 11),
+          ],
+        ),
+      ),
+    );
+  }
+
+  @override
+  Size get preferredSize => Size.fromHeight(120);
+}
