@@ -78,8 +78,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 CategoryHeader(categories: _categories),
                 Row(
                   children: [
-                    _GridItem(category: _categories[i]),
-                    _GridItem(category: _categories[i + 1]),
+                    Expanded(child: _GridItem(category: _categories[i])),
+                    Expanded(child: _GridItem(category: _categories[i + 1])),
                   ],
                 ),
               ],
@@ -88,8 +88,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
           return Row(
             children: [
-              _GridItem(category: _categories[i]),
-              _GridItem(category: _categories[i + 1]),
+              Expanded(child: _GridItem(category: _categories[i])),
+              Expanded(child: _GridItem(category: _categories[i + 1])),
             ],
           );
         },
