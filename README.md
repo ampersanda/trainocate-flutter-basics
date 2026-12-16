@@ -53,6 +53,7 @@ git checkout day3-navigation   # back to the latest
 | 14 | [`c18f258`](https://github.com/ampersanda/trainocate-flutter-basics/commit/c18f258) | Gesture: long press (`onLongPress`) |
 | 15 | [`49c2634`](https://github.com/ampersanda/trainocate-flutter-basics/commit/49c2634) | Gesture: double tap (`GestureDetector`, `onDoubleTap`) |
 | 16 | [`3950f75`](https://github.com/ampersanda/trainocate-flutter-basics/commit/3950f75) | Gesture: swipe to remove (`Dismissible`) |
+| 17 | [`4d212d8`](https://github.com/ampersanda/trainocate-flutter-basics/commit/4d212d8) | `pushNamed` with `arguments` and `pop` with a result: edit the delivery address |
 
 ## Where things are
 
