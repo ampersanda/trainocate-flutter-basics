@@ -1,0 +1,85 @@
+# Day 4 release: the shop comes alive (Flutter web)
+
+What `feat/final-project` should look like at the end of Day 4. Every picture was taken from a finished
+version of the app running in Chrome. The code is not here: building it is the job.
+
+Run it with `flutter run -d chrome`.
+
+## #6 Init project
+
+- [ ] Flutter 3.50.3 stable on every laptop
+- [ ] Packages added once in the init commit: flutter_riverpod, dio, intl, lottie, shared_preferences, web, flutter_ionicons
+- [ ] Plus Jakarta Sans bundled as a font (`assets/fonts/`, 400 and 700), set as `fontFamily` in the theme
+- [ ] Category images downloaded from picsum into `assets/images/`, shown with `Image.asset`
+- [ ] Products and categories come from Riverpod providers
+
+<img src="home.png" width="300" alt="Home in Chrome with the bundled font and local category images">
+
+## #1 Leader: saved cart
+
+- [ ] The cart is saved with shared_preferences and survives a page reload
+- [ ] `Product` has `==` and `hashCode` by `id`, so a reloaded cart still matches products added later
+
+| Before reload | After reload |
+|---|---|
+| <img src="cart-before-reload.png" width="260"> | <img src="cart-after-reload.png" width="260"> |
+
+## #2 Pair A, coder: bouncing badge and animated total
+
+- [ ] The cart badge grows and shrinks back each time the cart changes (`AnimationController`, `ScaleTransition`)
+- [ ] The cart total counts from the old value to the new one (`TweenAnimationBuilder`)
+
+| Badge | Total |
+|---|---|
+| <img src="badge-bounce.gif" width="260"> | <img src="cart-total.gif" width="260"> |
+
+## #3 Pair A, new: add button tick and empty cart
+
+- [ ] "+ Keranjang" turns into a tick for a moment after adding (`AnimatedSwitcher`)
+- [ ] An empty cart plays a Lottie animation (`assets/empty_cart.json`)
+
+| Add to cart | Empty cart |
+|---|---|
+| <img src="add-tick-badge.gif" width="260"> | <img src="empty-cart.gif" width="260"> |
+
+## #4 Pair B, coder: share
+
+- [ ] Share button on the detail page, `navigator.share` through `dart:js_interop`
+- [ ] No share sheet (Firefox on desktop): the link is copied and a SnackBar says "Link disalin"
+
+<img src="share-fallback.png" width="300" alt="Detail page with the Link disalin SnackBar">
+
+## #5 Pair B, new: Rupiah and buy bar
+
+- [ ] Prices formatted by `intl` (`NumberFormat.currency`, locale `id`), same output as before: Rp129.000
+- [ ] Buy bar: "+ Keranjang" and "Beli". Material in Chrome, Cupertino when the browser is an iPhone
+
+| Chrome | iPhone (Chrome DevTools device mode) |
+|---|---|
+| <img src="detail.png" width="260"> | <img src="detail-ios.png" width="260"> |
+
+## Conflict drill
+
+Pair A's newcomer sets the title to `Toko Pas`, Pair B's newcomer to `Pas Shop`. After the leader merges Pair A's pull request:
+
+```text
+$ git merge main
+Auto-merging lib/main.dart
+CONFLICT (content): Merge conflict in lib/main.dart
+Automatic merge failed; fix conflicts and then commit the result.
+
+$ git status --short
+UU lib/main.dart
+
+$ cat lib/main.dart
+<<<<<<< HEAD
+      title: 'Pas Shop',
+=======
+      title: 'Toko Pas',
+>>>>>>> main
+```
+
+## Done
+
+- [ ] `flutter analyze` clean, `flutter test` passes
+- [ ] All six issues closed by squash-merged pull requests
