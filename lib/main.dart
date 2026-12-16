@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:teaching/models/product.dart';
+import 'package:teaching/screens/address_screen.dart';
 import 'package:teaching/screens/cart_screen.dart';
 import 'package:teaching/screens/checkout_screen.dart';
 import 'package:teaching/screens/home_screen.dart';
@@ -25,6 +26,7 @@ class MyApp extends StatelessWidget {
         '/': (_) => const HomeScreen(),
         '/cart': (_) => const CartScreen(),
         '/checkout': (_) => const CheckoutScreen(),
+        '/address': (_) => const AddressScreen(),
         '/success': (_) => const OrderSuccessScreen(),
       },
       // '/product' needs a Product, so it is built here from the arguments.

@@ -13,6 +13,19 @@ class CheckoutScreen extends ConsumerStatefulWidget {
 
 class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
   DateTime? _deliveryDate;
+  String? _address;
+
+  Future<void> _editAddress() async {
+    // Send the current address as arguments, wait for the new one from pop.
+    final address = await Navigator.pushNamed<String>(
+      context,
+      '/address',
+      arguments: _address,
+    );
+    if (address != null && address.isNotEmpty) {
+      setState(() => _address = address);
+    }
+  }
 
   Future<void> _pickDate() async {
     final now = DateTime.now();
@@ -61,13 +74,19 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
             ),
             onTap: _pickDate,
           ),
+          ListTile(
+            leading: const Icon(Ionicons.location_outline),
+            title: const Text('Alamat'),
+            subtitle: Text(_address ?? 'Isi alamat'),
+            onTap: _editAddress,
+          ),
         ],
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: FilledButton(
-            onPressed: date == null ? null : _placeOrder,
+            onPressed: date == null || _address == null ? null : _placeOrder,
             child: const Text('Bayar'),
           ),
         ),
