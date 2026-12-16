@@ -8,7 +8,8 @@ Run it with `flutter run -d chrome`.
 ## #6 Init project
 
 - [ ] Flutter 3.50.3 stable on every laptop
-- [ ] Packages added once in the init commit: flutter_riverpod, dio, intl, lottie, shared_preferences, web, flutter_ionicons
+- [ ] Packages added once in the init commit: flutter_riverpod, dio, intl, lottie, sqflite, sqflite_common_ffi_web, web, flutter_ionicons (dev: sqflite_common_ffi)
+- [ ] `web/sqlite3.wasm` and `web/sqflite_sw.js` from `dart run sqflite_common_ffi_web:setup` are committed
 - [ ] Plus Jakarta Sans bundled as a font (`assets/fonts/`, 400 and 700), set as `fontFamily` in the theme
 - [ ] Category images downloaded from picsum into `assets/images/`, shown with `Image.asset`
 - [ ] Products and categories come from Riverpod providers
@@ -19,9 +20,10 @@ Run it with `flutter run -d chrome`.
 
 <img src="app-icon.png" width="600" alt="Toko Pas icon as an installed app, as a maskable icon and in a browser tab">
 
-## #1 Leader: saved cart
+## #8 Pair A: saved cart in SQLite
 
-- [ ] The cart is saved with shared_preferences and survives a page reload
+- [ ] The cart is saved in SQLite in the browser (sqflite with `databaseFactoryFfiWeb`) and survives a page reload
+- [ ] Checkout empties the saved cart too
 - [ ] `Product` has `==` and `hashCode` by `id`, so a reloaded cart still matches products added later
 
 | Before reload | After reload |
