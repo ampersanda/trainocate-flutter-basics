@@ -12,8 +12,12 @@ Run it with `flutter run -d chrome`.
 - [ ] Plus Jakarta Sans bundled as a font (`assets/fonts/`, 400 and 700), set as `fontFamily` in the theme
 - [ ] Category images downloaded from picsum into `assets/images/`, shown with `Image.asset`
 - [ ] Products and categories come from Riverpod providers
+- [ ] App icon: a 1024×1024 source in `assets/icon/app_icon.png` ([this one](assets/app_icon.png) or your own), web icons generated with `flutter_launcher_icons` (`web: generate: true`, `theme_color: "#00AA5B"`)
+- [ ] `web/manifest.json` name and short name, and the `<title>` in `web/index.html`, say "Toko Pas"
 
 <img src="home.png" width="300" alt="Home in Chrome with the bundled font and local category images">
+
+<img src="app-icon.png" width="600" alt="Toko Pas icon as an installed app, as a maskable icon and in a browser tab">
 
 ## #1 Leader: saved cart
 
