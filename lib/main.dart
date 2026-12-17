@@ -9,8 +9,32 @@ import 'package:teaching/screens/order_success_screen.dart';
 import 'package:teaching/screens/product_detail_screen.dart';
 import 'package:teaching/theme.dart';
 
-void main() {
-  runApp(const ProviderScope(child: MyApp()));
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:sqflite/sqflite.dart';
+import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart';
+
+import 'package:teaching/features/cart/cart_database.dart';
+import 'package:teaching/providers/cart.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  if (kIsWeb) {
+    databaseFactory = databaseFactoryFfiWeb;
+  }
+
+  final database = CartDatabase();
+  final savedCart = await database.loadCart();
+
+  runApp(
+    ProviderScope(
+      overrides: [
+        cartDatabaseProvider.overrideWithValue(database),
+        initialCartProvider.overrideWithValue(savedCart),
+      ],
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
