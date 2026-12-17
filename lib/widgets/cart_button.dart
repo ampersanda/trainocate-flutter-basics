@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_ionicons/flutter_ionicons.dart';
 import 'package:teaching/providers/cart.dart';
+import 'package:teaching/widgets/bouncing_cart_badge.dart';
 
 // Icons come from Ionicons (pub.dev/packages/flutter_ionicons), not Material Icons.
 //   1. flutter pub add flutter_ionicons
@@ -18,11 +19,11 @@ class CartButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final count = ref.watch(cartCountProvider);
+
     return IconButton(
       onPressed: () => Navigator.pushNamed(context, '/cart'),
-      icon: Badge(
-        isLabelVisible: count > 0,
-        label: Text('$count'),
+      icon: BouncingCartBadge(
+        count: count,
         child: const Icon(Ionicons.cart_outline),
       ),
     );

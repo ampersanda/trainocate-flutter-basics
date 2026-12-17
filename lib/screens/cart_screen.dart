@@ -5,6 +5,7 @@ import 'package:teaching/models/product.dart';
 import 'package:teaching/providers/cart.dart';
 import 'package:teaching/theme.dart';
 import 'package:teaching/widgets/price_tag.dart';
+import 'package:teaching/widgets/animated_cart_total.dart';
 
 class CartScreen extends ConsumerWidget {
   const CartScreen({super.key});
@@ -91,13 +92,7 @@ class CartScreen extends ConsumerWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const Text('Total', style: TextStyle(color: Colors.grey)),
-                    Text(
-                      cart.isEmpty ? '-' : rupiah(total),
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
+                    AnimatedCartTotal(total: total),
                   ],
                 ),
               ),
