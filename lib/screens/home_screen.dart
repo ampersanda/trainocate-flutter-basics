@@ -17,53 +17,43 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final List<CategoryItem> _categories = [
     CategoryItem(
-      imageUrl:
-          'https://fastly.picsum.photos/id/373/200/200.jpg?hmac=WAwyn7yIFXuyUxxF4b3ijw7qJfIP7oBXicnozVoLj_o',
+      imageUrl: 'https://picsum.photos/seed/category-1/200/200',
       text: 'Cek Hematmu',
     ),
     CategoryItem(
-      imageUrl:
-          'https://fastly.picsum.photos/id/373/200/200.jpg?hmac=WAwyn7yIFXuyUxxF4b3ijw7qJfIP7oBXicnozVoLj_o',
+      imageUrl: 'https://picsum.photos/seed/category-2/200/200',
       text: 'Cek Hematmu1',
     ),
     CategoryItem(
-      imageUrl:
-          'https://fastly.picsum.photos/id/373/200/200.jpg?hmac=WAwyn7yIFXuyUxxF4b3ijw7qJfIP7oBXicnozVoLj_o',
+      imageUrl: 'https://picsum.photos/seed/category-3/200/200',
       text: 'Cek Hematmu2',
     ),
     CategoryItem(
-      imageUrl:
-          'https://fastly.picsum.photos/id/373/200/200.jpg?hmac=WAwyn7yIFXuyUxxF4b3ijw7qJfIP7oBXicnozVoLj_o',
+      imageUrl: 'https://picsum.photos/seed/category-4/200/200',
       text: 'Cek Hematmu3',
     ),
     CategoryItem(
-      imageUrl:
-          'https://fastly.picsum.photos/id/373/200/200.jpg?hmac=WAwyn7yIFXuyUxxF4b3ijw7qJfIP7oBXicnozVoLj_o',
+      imageUrl: 'https://picsum.photos/seed/category-5/200/200',
       text: 'Cek Hematmu4',
     ),
     CategoryItem(
-      imageUrl:
-          'https://fastly.picsum.photos/id/373/200/200.jpg?hmac=WAwyn7yIFXuyUxxF4b3ijw7qJfIP7oBXicnozVoLj_o',
+      imageUrl: 'https://picsum.photos/seed/category-6/200/200',
       text: 'Cek Hematmu5',
     ),
     CategoryItem(
-      imageUrl:
-          'https://fastly.picsum.photos/id/373/200/200.jpg?hmac=WAwyn7yIFXuyUxxF4b3ijw7qJfIP7oBXicnozVoLj_o',
+      imageUrl: 'https://picsum.photos/seed/category-7/200/200',
       text: 'Cek Hematmu',
     ),
     CategoryItem(
-      imageUrl:
-          'https://fastly.picsum.photos/id/373/200/200.jpg?hmac=WAwyn7yIFXuyUxxF4b3ijw7qJfIP7oBXicnozVoLj_o',
+      imageUrl: 'https://picsum.photos/seed/category-8/200/200',
       text: 'Cek Hematmu',
     ),
     CategoryItem(
-      imageUrl:
-          'https://fastly.picsum.photos/id/373/200/200.jpg?hmac=WAwyn7yIFXuyUxxF4b3ijw7qJfIP7oBXicnozVoLj_o',
+      imageUrl: 'https://picsum.photos/seed/category-9/200/200',
       text: 'Cek Hematmu',
     ),
     CategoryItem(
-      imageUrl:
-          'https://fastly.picsum.photos/id/373/200/200.jpg?hmac=WAwyn7yIFXuyUxxF4b3ijw7qJfIP7oBXicnozVoLj_o',
+      imageUrl: 'https://picsum.photos/seed/category-10/200/200',
       text: 'Cek Hematmu',
     ),
   ];
