@@ -44,7 +44,8 @@ class MyApp extends StatelessWidget {
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 480),
-            child: child,
+            // Page transitions zoom past 480 px without this.
+            child: ClipRect(child: child),
           ),
         ),
       ),
