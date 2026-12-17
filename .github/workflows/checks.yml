@@ -6,8 +6,11 @@ on:
   push:
     branches: [feat/final-project]
 
+permissions:
+  contents: read
+
 jobs:
-  analyze-and-test:
+  analyze:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -17,5 +20,52 @@ jobs:
           flutter-version: 3.50.3
           cache: true
       - run: flutter pub get
-      - run: flutter analyze
+      # infos (like the material.dart deprecation in 3.50) are shown, warnings and errors fail
+      - run: flutter analyze --no-fatal-infos
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+      - run: flutter pub get
       - run: flutter test
+
+  build-web:
+    needs: [analyze, test]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+      - run: flutter pub get
+      # the site lives at ampersanda.github.io/trainocate-flutter-basics/
+      - run: flutter build web --release --base-href /trainocate-flutter-basics/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: build/web
+
+  deploy:
+    # only after a merge into feat/final-project, never from a pull request
+    if: github.event_name == 'push'
+    needs: build-web
+    concurrency:
+      group: pages
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

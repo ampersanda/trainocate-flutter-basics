@@ -38,6 +38,17 @@ class MyApp extends StatelessWidget {
           builder: (_) => ProductDetailScreen(product: product),
         );
       },
+      // On a wide browser window the shop stays phone-sized, centred.
+      builder: (context, child) => ColoredBox(
+        color: const Color(0xFFE9EDF0),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 480),
+            // Page transitions zoom past 480 px without this.
+            child: ClipRect(child: child),
+          ),
+        ),
+      ),
     );
   }
 }
