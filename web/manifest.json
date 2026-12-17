@@ -1,11 +1,11 @@
 {
-    "name": "teaching",
-    "short_name": "teaching",
+    "name": "Toko Pas",
+    "short_name": "Toko Pas",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#FFFFFF",
+    "theme_color": "#00AA5B",
+    "description": "Toko Pas, the Flutter training shop.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
