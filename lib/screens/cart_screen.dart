@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_ionicons/flutter_ionicons.dart';
 import 'package:teaching/models/product.dart';
@@ -6,6 +6,7 @@ import 'package:teaching/providers/cart.dart';
 import 'package:teaching/theme.dart';
 import 'package:teaching/widgets/price_tag.dart';
 import 'package:teaching/widgets/animated_cart_total.dart';
+import 'package:lottie/lottie.dart';
 
 class CartScreen extends ConsumerWidget {
   const CartScreen({super.key});
@@ -40,10 +41,26 @@ class CartScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Keranjang')),
+
       body: cart.isEmpty
-          ? const Center(child: Text('Keranjangmu masih kosong'))
+          ? Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Lottie.asset(
+              'assets/images/empty.json',
+              width: 220,
+              height: 220,
+              fit: BoxFit.contain,
+            ),
+            const SizedBox(height: 12),
+            const Text('Keranjangmu masih kosong'),
+          ],
+        ),
+      )
           : ListView.separated(
-              itemCount: cart.length,
+
+      itemCount: cart.length,
               separatorBuilder: (_, _) =>
                   const Divider(thickness: 8, color: Color(0xFFF0F3F7)),
               itemBuilder: (context, i) {
