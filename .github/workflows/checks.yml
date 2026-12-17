@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  analyze-and-test:
+  analyze:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -22,10 +22,21 @@ jobs:
       - run: flutter pub get
       # infos (like the material.dart deprecation in 3.50) are shown, warnings and errors fail
       - run: flutter analyze --no-fatal-infos
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+      - run: flutter pub get
       - run: flutter test
 
   build-web:
-    needs: analyze-and-test
+    needs: [analyze, test]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
