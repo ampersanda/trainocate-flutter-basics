@@ -17,7 +17,11 @@ Future<bool> shareProduct(Product product) async {
       url: url,
     );
 
-    await navigator.share(data).toDart;
+    try {
+      await navigator.share(data).toDart;
+    } catch (_) {
+      // The user closed the share sheet: nothing to do.
+    }
     return false;
   }
 
