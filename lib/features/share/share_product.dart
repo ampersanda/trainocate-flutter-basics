@@ -3,7 +3,7 @@ import 'dart:js_interop_unsafe';
 import 'package:web/web.dart' as web;
 import 'package:flutter/services.dart';
 
-import '../../models/product.dart';
+import 'package:teaching/models/product.dart';
 
 Future<bool> shareProduct(Product product) async {
   final url = 'https://dummyjson.com/products/${product.id}';
