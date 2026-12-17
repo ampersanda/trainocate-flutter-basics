@@ -7,6 +7,8 @@
 
 # The following line activates a set of recommended lints for Flutter apps,
 # packages, and plugins designed to encourage good coding practices.
+include: package:flutter_lints/flutter.yaml
+
 analyzer:
   exclude:
     - build/**
@@ -19,9 +21,11 @@ analyzer:
   errors:
     # Flutter 3.50 deprecates package:flutter/material.dart in favour of the
     # material_ui package. The course slides and the Day 3 app still import
-    # material.dart, so the team keeps it for the training and hides this info.
+    # material.dart, so the team keeps it for the training.
+    # Careful: this hides EVERY deprecation in the project, not only
+    # material.dart (Color.withOpacity, WillPopScope, ...). CI runs
+    # `flutter analyze --no-fatal-infos`, so remove this line to see them.
     deprecated_member_use: ignore
-include: package:flutter_lints/flutter.yaml
 
 linter:
   # The lint rules applied to this project can be customized in the

@@ -62,6 +62,7 @@ The team app runs on **Flutter web**. Everyone uses the same Flutter version.
 - Flutter **3.50.3** stable (`flutter --version`), Dart 3.14
 - Run: `flutter pub get`, then `flutter run -d chrome`
 - Before a pull request: `flutter analyze` and `flutter test` must pass
+- `web/sqlite3.wasm` and `web/sqflite_sw.js` are generated. After a package bump, rebuild them with `dart run sqflite_common_ffi_web:setup` and commit both
 
 ### How we work
 
