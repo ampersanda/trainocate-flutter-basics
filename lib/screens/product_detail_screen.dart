@@ -6,6 +6,7 @@ import 'package:teaching/providers/cart.dart';
 import 'package:teaching/theme.dart';
 import 'package:teaching/widgets/cart_button.dart';
 import 'package:teaching/widgets/price_tag.dart';
+import 'package:teaching/features/share/share_product.dart';
 
 class ProductDetailScreen extends ConsumerWidget {
   const ProductDetailScreen({super.key, required this.product});
@@ -49,10 +50,29 @@ class ProductDetailScreen extends ConsumerWidget {
     );
   }
 
+  Future<void> _share(BuildContext context) async {
+    final copied = await shareProduct(product);
+    if (!context.mounted) return;
+    if (copied) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Link disalin ke clipboard')),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      appBar: AppBar(title: Text(product.title), actions: const [CartButton()]),
+      appBar: AppBar(
+        title: Text(product.title),
+        actions: [
+          IconButton(
+            icon: const Icon(Ionicons.share_outline),
+            onPressed: () => _share(context),
+          ),
+          const CartButton(),
+        ],
+      ),
       body: ListView(
         children: [
           AspectRatio(aspectRatio: 1, child: _LikeablePhoto(product: product)),
