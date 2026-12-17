@@ -5,6 +5,8 @@ const shopMint = Color(0xFFD3F3E2);
 const shopRed = Color(0xFFE02954);
 
 final shopTheme = ThemeData(
+  // Declared under fonts: in pubspec.yaml.
+  fontFamily: 'PlusJakartaSans',
   colorScheme: ColorScheme.fromSeed(seedColor: shopGreen, primary: shopGreen),
   scaffoldBackgroundColor: Colors.white,
   appBarTheme: const AppBarTheme(

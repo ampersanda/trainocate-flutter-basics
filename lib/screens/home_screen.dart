@@ -1,71 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_ionicons/flutter_ionicons.dart';
-import 'package:teaching/models/category_item.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:teaching/models/product.dart';
+import 'package:teaching/providers/catalog.dart';
 import 'package:teaching/theme.dart';
 import 'package:teaching/widgets/category_header.dart';
 import 'package:teaching/widgets/price_tag.dart';
 import 'package:teaching/widgets/custom_app_bar.dart';
 
-class HomeScreen extends StatefulWidget {
+/// A ConsumerWidget is a StatelessWidget that also gets a `ref`,
+/// so it can read providers.
+class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
-}
+  Widget build(BuildContext context, WidgetRef ref) {
+    // watch: read the value and rebuild this page when it changes.
+    final categories = ref.watch(categoriesProvider);
+    final products = ref.watch(productsProvider);
 
-class _HomeScreenState extends State<HomeScreen> {
-  final List<CategoryItem> _categories = [
-    CategoryItem(
-      imageUrl: 'https://picsum.photos/seed/category-1/200/200',
-      text: 'Cek Hematmu',
-    ),
-    CategoryItem(
-      imageUrl: 'https://picsum.photos/seed/category-2/200/200',
-      text: 'Cek Hematmu1',
-    ),
-    CategoryItem(
-      imageUrl: 'https://picsum.photos/seed/category-3/200/200',
-      text: 'Cek Hematmu2',
-    ),
-    CategoryItem(
-      imageUrl: 'https://picsum.photos/seed/category-4/200/200',
-      text: 'Cek Hematmu3',
-    ),
-    CategoryItem(
-      imageUrl: 'https://picsum.photos/seed/category-5/200/200',
-      text: 'Cek Hematmu4',
-    ),
-    CategoryItem(
-      imageUrl: 'https://picsum.photos/seed/category-6/200/200',
-      text: 'Cek Hematmu5',
-    ),
-    CategoryItem(
-      imageUrl: 'https://picsum.photos/seed/category-7/200/200',
-      text: 'Cek Hematmu',
-    ),
-    CategoryItem(
-      imageUrl: 'https://picsum.photos/seed/category-8/200/200',
-      text: 'Cek Hematmu',
-    ),
-    CategoryItem(
-      imageUrl: 'https://picsum.photos/seed/category-9/200/200',
-      text: 'Cek Hematmu',
-    ),
-    CategoryItem(
-      imageUrl: 'https://picsum.photos/seed/category-10/200/200',
-      text: 'Cek Hematmu',
-    ),
-  ];
-
-  // Random each launch, stable while the app runs.
-  final List<Product> _products = List.generate(
-    20,
-    (i) => Product.random(i + 1),
-  );
-
-  @override
-  Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(),
       body: CustomScrollView(
@@ -81,7 +34,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               child: Padding(
                 padding: const EdgeInsets.only(bottom: 8),
-                child: CategoryHeader(categories: _categories),
+                child: CategoryHeader(categories: categories),
               ),
             ),
           ),
@@ -94,9 +47,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 crossAxisSpacing: 8,
                 childAspectRatio: 0.66,
               ),
-              itemCount: _products.length,
+              itemCount: products.length,
               itemBuilder: (context, index) =>
-                  _GridItem(product: _products[index]),
+                  _GridItem(product: products[index]),
             ),
           ),
         ],
