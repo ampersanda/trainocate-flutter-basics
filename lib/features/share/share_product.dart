@@ -5,6 +5,10 @@ import 'package:flutter/services.dart';
 
 import 'package:teaching/models/product.dart';
 
+/// Shares [product] with the browser's share sheet.
+///
+/// Returns true when the browser has no share sheet and the link was copied
+/// to the clipboard instead, so the caller can show a SnackBar.
 Future<bool> shareProduct(Product product) async {
   final url = 'https://dummyjson.com/products/${product.id}';
 
