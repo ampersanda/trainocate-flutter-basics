@@ -5,16 +5,16 @@ version of the app running in Chrome. The code is not here: building it is the j
 
 Run it with `flutter run -d chrome`.
 
-## #6 Init project
+## #6 Init project (merged in #16)
 
-- [ ] Flutter 3.50.3 stable on every laptop
-- [ ] Packages added once in the init commit: flutter_riverpod, dio, intl, lottie, sqflite, sqflite_common_ffi_web, web, flutter_ionicons (dev: sqflite_common_ffi)
-- [ ] `web/sqlite3.wasm` and `web/sqflite_sw.js` from `dart run sqflite_common_ffi_web:setup` are committed
-- [ ] Plus Jakarta Sans bundled as a font (`assets/fonts/`, 400 and 700), set as `fontFamily` in the theme
-- [ ] Category images downloaded from picsum into `assets/images/`, shown with `Image.asset`
-- [ ] Products and categories come from Riverpod providers
-- [ ] App icon: a 1024×1024 source in `assets/icon/app_icon.png` ([this one](assets/app_icon.png) or your own), web icons generated with `flutter_launcher_icons` (`web: generate: true`, `theme_color: "#00AA5B"`)
-- [ ] `web/manifest.json` name and short name, and the `<title>` in `web/index.html`, say "Toko Pas"
+- [x] Flutter 3.50.3 stable on every laptop
+- [x] Packages added once in the init commit: flutter_riverpod, dio, intl, lottie, sqflite, sqflite_common_ffi_web, web, flutter_ionicons (dev: sqflite_common_ffi)
+- [x] `web/sqlite3.wasm` and `web/sqflite_sw.js` from `dart run sqflite_common_ffi_web:setup` are committed
+- [x] Plus Jakarta Sans bundled as a font (`assets/fonts/`, 400 and 700), set as `fontFamily` in the theme
+- [x] Category images downloaded from picsum into `assets/images/`, shown with `Image.asset`
+- [x] Products and categories come from Riverpod providers
+- [x] App icon: a 1024×1024 source in `assets/icon/app_icon.png` ([this one](assets/app_icon.png) or your own), web icons generated with `flutter_launcher_icons` (`web: generate: true`, `theme_color: "#00AA5B"`)
+- [x] `web/manifest.json` name and short name, and the `<title>` in `web/index.html`, say "Toko Pas"
 
 <img src="home.png" width="300" alt="Home in Chrome with the bundled font and local category images">
 
@@ -30,10 +30,10 @@ Run it with `flutter run -d chrome`.
 |---|---|
 | <img src="cart-before-reload.png" width="260"> | <img src="cart-after-reload.png" width="260"> |
 
-## #2 Pair A, coder: bouncing badge and animated total
+## #2 Pair A, coder: bouncing badge and animated total (merged in #18)
 
-- [ ] The cart badge grows and shrinks back each time the cart changes (`AnimationController`, `ScaleTransition`)
-- [ ] The cart total counts from the old value to the new one (`TweenAnimationBuilder`)
+- [x] The cart badge grows and shrinks back each time the cart changes (`AnimationController`, `ScaleTransition`)
+- [x] The cart total counts from the old value to the new one (`TweenAnimationBuilder`)
 
 | Badge | Total |
 |---|---|
@@ -48,10 +48,10 @@ Run it with `flutter run -d chrome`.
 |---|---|
 | <img src="add-tick-badge.gif" width="260"> | <img src="empty-cart.gif" width="260"> |
 
-## #4 Pair B, coder: share
+## #4 Pair B, coder: share (merged in #17)
 
-- [ ] Share button on the detail page, `navigator.share` through `dart:js_interop`
-- [ ] No share sheet (Firefox on desktop): the link is copied and a SnackBar says "Link disalin"
+- [x] Share button on the detail page, `navigator.share` through `dart:js_interop`
+- [x] No share sheet (Firefox on desktop): the link is copied and a SnackBar says "Link disalin"
 
 <img src="share-fallback.png" width="300" alt="Detail page with the Link disalin SnackBar">
 
