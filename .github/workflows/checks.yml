@@ -56,6 +56,9 @@ jobs:
     # only after a merge into feat/final-project, never from a pull request
     if: github.event_name == 'push'
     needs: build-web
+    concurrency:
+      group: pages
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     permissions:
       pages: write
