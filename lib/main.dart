@@ -25,8 +25,6 @@ Future<void> main() async {
   try {
     if (kIsWeb) {
       databaseFactory = databaseFactoryFfiWeb;
-
-      // throw StateError('Simulated database failure');
     }
 
     final db = CartDatabase();
