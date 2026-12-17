@@ -55,6 +55,11 @@ git checkout day3-navigation   # back to the latest
 | 16 | [`3950f75`](https://github.com/ampersanda/trainocate-flutter-basics/commit/3950f75) | Gesture: swipe to remove (`Dismissible`) |
 | 17 | [`4d212d8`](https://github.com/ampersanda/trainocate-flutter-basics/commit/4d212d8) | `pushNamed` with `arguments` and `pop` with a result: edit the delivery address |
 
+## Day 4: team project
+
+Work happens on `feat/final-project`. Make your branch from it, and open your pull request into it.
+Slides: [Team project, step by step](https://ampersanda.dev/decks/project/).
+
 ## Where things are
 
 ```
