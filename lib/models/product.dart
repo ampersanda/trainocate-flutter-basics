@@ -50,7 +50,6 @@ class Product {
     'sold': sold,
   };
 
-  static final _random = Random();
   static const _adjectives = ['Classic', 'Smart', 'Eco', 'Mini', 'Pro', 'Cozy'];
   static const _nouns = [
     'Backpack',
@@ -63,18 +62,31 @@ class Product {
 
   /// A made-up product with a random name, price and picsum photo.
   factory Product.random(int id) {
-    final adjective = _adjectives[_random.nextInt(_adjectives.length)];
-    final noun = _nouns[_random.nextInt(_nouns.length)];
+    final random = Random(id);
+
+    final index = (id - 1) % (_adjectives.length * _nouns.length);
+
+    final adjective = _adjectives[index ~/ _nouns.length];
+    final noun = _nouns[index % _nouns.length];
+
     return Product(
       id: id,
       title: '$adjective $noun',
-      price: (_random.nextInt(490) + 10) * 1000.0,
+      price: (random.nextInt(490) + 10) * 1000.0,
       description:
           'A ${adjective.toLowerCase()} ${noun.toLowerCase()} for everyday use.',
       image: 'https://picsum.photos/seed/product-$id/400/400',
-      discount: _random.nextBool() ? 0 : _random.nextInt(46) + 5,
-      rating: (_random.nextInt(11) + 40) / 10,
-      sold: _random.nextInt(500),
+      discount: random.nextBool() ? 0 : random.nextInt(46) + 5,
+      rating: (random.nextInt(11) + 40) / 10,
+      sold: random.nextInt(500),
     );
   }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) || other is Product && other.id == id;
+  }
+
+  @override
+  int get hashCode => id.hashCode;
 }
