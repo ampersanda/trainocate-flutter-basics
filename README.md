@@ -55,6 +55,53 @@ git checkout day3-navigation   # back to the latest
 | 16 | [`3950f75`](https://github.com/ampersanda/trainocate-flutter-basics/commit/3950f75) | Gesture: swipe to remove (`Dismissible`) |
 | 17 | [`4d212d8`](https://github.com/ampersanda/trainocate-flutter-basics/commit/4d212d8) | `pushNamed` with `arguments` and `pop` with a result: edit the delivery address |
 
+## Day 4: team project, Toko Pas
+
+The team app runs on **Flutter web**. Everyone uses the same Flutter version.
+
+- Flutter **3.50.3** stable (`flutter --version`), Dart 3.14
+- Run: `flutter pub get`, then `flutter run -d chrome`
+- Before a pull request: `flutter analyze` and `flutter test` must pass
+- `web/sqlite3.wasm` and `web/sqflite_sw.js` are generated. After a package bump, rebuild them with `dart run sqflite_common_ffi_web:setup` and commit both
+
+### How we work
+
+1. Branch from `feat/final-project`, one branch per issue: `feat/...`, `fix/...`, `chore/...`
+2. Commit messages: `feat: ...`, `fix: ...`, `chore: ...`
+3. Open a pull request into `feat/final-project`. The leader reviews, then squash merges
+4. Do not edit `pubspec.yaml`: every package is already added
+
+### Stack
+
+| Topic | Choice |
+|---|---|
+| Platform | Flutter web, Chrome |
+| State | flutter_riverpod (`Notifier`, `NotifierProvider`, `ConsumerWidget`) |
+| Routing | Navigator with named routes |
+| HTTP | dio, dummyjson.com |
+| JSON | Manual `fromJson` / `toJson` |
+| Icons | flutter_ionicons |
+| Font | Plus Jakarta Sans, bundled in `assets/fonts/` (400 and 700) |
+| Images | Category photos in `assets/images/` |
+| App icon | flutter_launcher_icons from `assets/icon/app_icon.png`, app name Toko Pas |
+| Animation | Built-in widgets and lottie |
+| Prices | intl |
+| Saved cart | sqflite and sqflite_common_ffi_web (SQLite in the browser) |
+| Share | web package and `dart:js_interop` |
+| Lints | flutter_lints, `flutter analyze` clean |
+| Folders | New features in `lib/features/<feature>/`, shared code in `lib/shared/` |
+
+### Who does what
+
+| Issue | Who | Branch |
+|---|---|---|
+| #6, #1 | Leader | `chore/init-project` |
+| #2 | Pair A, coder | `feat/badge-hero` |
+| #3 | Pair A, newcomer | `feat/tick-empty-cart` |
+| #8 | Pair A | `feat/saved-cart` |
+| #4 | Pair B, coder | `feat/share` |
+| #5 | Pair B, newcomer | `feat/rupiah-buy-bar` |
+
 ## Where things are
 
 ```
@@ -62,9 +109,13 @@ lib/
   main.dart          routes and theme
   theme.dart         colors and the rupiah() formatter
   models/            Product, CategoryItem
-  providers/cart.dart  the Riverpod cart
+  providers/cart.dart     the Riverpod cart
+  providers/catalog.dart  products and categories
+  features/          new features, one folder each (cart, catalog, share)
+  shared/            code used by more than one feature
   screens/           home, detail, cart, checkout, success
   widgets/           app bar, search bar, cart button, price tag
+assets/            fonts, category images, app icon
 api/products.json    sample data for a GET request
 test/                cart, JSON and rupiah tests
 ```

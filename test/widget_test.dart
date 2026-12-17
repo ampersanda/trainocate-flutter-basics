@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:teaching/models/product.dart';
 import 'package:teaching/providers/cart.dart';
+import 'package:teaching/providers/catalog.dart';
 import 'package:teaching/theme.dart';
 
 void main() {
@@ -36,5 +37,23 @@ void main() {
     expect(rupiah(999), 'Rp999');
     expect(rupiah(60000), 'Rp60.000');
     expect(rupiah(108199000), 'Rp108.199.000');
+  });
+
+  test('catalog providers give local categories and stable products', () {
+    final container = ProviderContainer.test();
+
+    final categories = container.read(categoriesProvider);
+    expect(categories, hasLength(6));
+    expect(
+      categories.every((c) => c.image.startsWith('assets/images/')),
+      isTrue,
+    );
+
+    // Read twice, same list: the products do not change while the app runs.
+    expect(container.read(productsProvider), hasLength(20));
+    expect(
+      container.read(productsProvider),
+      same(container.read(productsProvider)),
+    );
   });
 }

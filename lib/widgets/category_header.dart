@@ -38,7 +38,13 @@ class _CategoryHeaderItem extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(56),
-            child: Image.network(item.imageUrl, width: 56, height: 56),
+            // A bundled file: no network, shows at once.
+            child: Image.asset(
+              item.image,
+              width: 56,
+              height: 56,
+              fit: BoxFit.cover,
+            ),
           ),
           Text(
             item.text,
