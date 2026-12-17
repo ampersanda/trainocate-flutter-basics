@@ -9,7 +9,7 @@ final initialCartProvider = Provider<Map<Product, int>>((ref) => {});
 
 class Cart extends Notifier<Map<Product, int>> {
   Future<void> _pendingSave = Future.value();
-
+  Future<void> flush() => _pendingSave;
   @override
   Map<Product, int> build() {
     return {...ref.watch(initialCartProvider)};

@@ -19,12 +19,24 @@ import 'package:teaching/providers/cart.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  if (kIsWeb) {
-    databaseFactory = databaseFactoryFfiWeb;
-  }
+  CartDatabase? database;
+  Map<Product, int> savedCart = {};
 
-  final database = CartDatabase();
-  final savedCart = await database.loadCart();
+  try {
+    if (kIsWeb) {
+      databaseFactory = databaseFactoryFfiWeb;
+
+      // throw StateError('Simulated database failure');
+    }
+
+    final db = CartDatabase();
+
+    savedCart = await db.loadCart();
+    database = db;
+  } catch (error, stackTrace) {
+    debugPrint('Failed to initialize cart: $error');
+    debugPrint('$stackTrace');
+  }
 
   runApp(
     ProviderScope(
@@ -32,13 +44,15 @@ Future<void> main() async {
         cartDatabaseProvider.overrideWithValue(database),
         initialCartProvider.overrideWithValue(savedCart),
       ],
-      child: const MyApp(),
+      child: MyApp(cartStorageUnavailable: database == null),
     ),
   );
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  const MyApp({super.key, this.cartStorageUnavailable = false});
+
+  final bool cartStorageUnavailable;
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +70,16 @@ class MyApp extends StatelessWidget {
       // '/product' needs a Product, so it is built here from the arguments.
       onGenerateRoute: (settings) {
         if (settings.name != '/product') return null;
-        final product = settings.arguments! as Product;
+
+        final product = settings.arguments;
+
+        if (product is! Product) {
+          return MaterialPageRoute<void>(
+            settings: const RouteSettings(name: '/'),
+            builder: (_) => const HomeScreen(),
+          );
+        }
+
         return MaterialPageRoute<void>(
           settings: settings,
           builder: (_) => ProductDetailScreen(product: product),
@@ -69,7 +92,33 @@ class MyApp extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 480),
             // Page transitions zoom past 480 px without this.
-            child: ClipRect(child: child),
+            child: ClipRect(
+              child: cartStorageUnavailable
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const ColoredBox(
+                          color: Color(0xFFFFF3CD),
+                          child: SafeArea(
+                            bottom: false,
+                            child: Padding(
+                              padding: EdgeInsets.all(12),
+                              child: Text(
+                                'Penyimpanan keranjang tidak tersedia. '
+                                'Perubahan keranjang bersifat sementara.',
+                                style: TextStyle(
+                                  color: Color(0xFF664D03),
+                                  fontSize: 13,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        Expanded(child: child ?? const SizedBox.shrink()),
+                      ],
+                    )
+                  : child,
+            ),
           ),
         ),
       ),

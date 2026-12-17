@@ -4,10 +4,13 @@ import 'package:sqflite/sqflite.dart';
 import 'package:teaching/models/product.dart';
 
 class CartDatabase {
+  CartDatabase({this.path = 'cart.db'});
+
+  final String path;
   Future<Database>? _database;
 
   Future<Database> get database => _database ??= openDatabase(
-    'cart.db',
+    path,
     version: 1,
     onCreate: (db, version) async {
       await db.execute("""
