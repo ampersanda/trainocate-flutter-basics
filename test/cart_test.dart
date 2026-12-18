@@ -29,14 +29,6 @@ void main() {
     final container = ProviderContainer.test();
     final cart = container.read(cartProvider.notifier);
 
-    const mug = Product(
-      id: 1,
-      title: 'Mug',
-      price: 2.5,
-      description: '',
-      image: '',
-    );
-
     cart.add(mug, 2);
     expect(container.read(cartTotalProvider), 5.0);
 
