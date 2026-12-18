@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:teaching/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_ionicons/flutter_ionicons.dart';
 import 'package:teaching/models/product.dart';
@@ -13,34 +14,39 @@ class CartScreen extends ConsumerWidget {
 
   /// Dialog that returns true or false through Navigator.pop.
   Future<bool> _confirmRemove(BuildContext context, Product product) async {
+    final l10n = AppLocalizations.of(context)!;
+
     final remove = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Hapus barang?'),
-        content: Text('Hapus ${product.title} dari keranjang?'),
+        title: Text(l10n.deleteItemQuestion),
+        content: Text(l10n.removeProduct(product.title)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Batal'),
+            child: Text(l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Hapus'),
+            child: Text(l10n.delete),
           ),
         ],
       ),
     );
+
     return remove ?? false;
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+
     final cart = ref.watch(cartProvider).entries.toList();
     final total = ref.watch(cartTotalProvider);
     final count = ref.watch(cartCountProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Keranjang')),
+      appBar: AppBar(title: Text(l10n.cart)),
 
       body: cart.isEmpty
           ? Center(
@@ -54,7 +60,7 @@ class CartScreen extends ConsumerWidget {
               fit: BoxFit.contain,
             ),
             const SizedBox(height: 12),
-            const Text('Keranjangmu masih kosong'),
+        Text(l10n.emptyCart),
           ],
         ),
       )
@@ -108,7 +114,10 @@ class CartScreen extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Text('Total', style: TextStyle(color: Colors.grey)),
+                    Text(
+                      l10n.total,
+                      style: const TextStyle(color: Colors.grey),
+                    ),
                     AnimatedCartTotal(total: total),
                   ],
                 ),
@@ -117,7 +126,7 @@ class CartScreen extends ConsumerWidget {
                 onPressed: cart.isEmpty
                     ? null
                     : () => Navigator.pushNamed(context, '/checkout'),
-                child: Text('Beli ($count)'),
+                child: Text(l10n.buy(count)),
               ),
             ],
           ),
