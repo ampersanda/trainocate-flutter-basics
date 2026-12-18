@@ -38,6 +38,7 @@ void main() {
     );
 
     cart.add(mug, 2);
+    expect(container.read(cartTotalProvider), 5.0);
 
     cart.clear();
 
