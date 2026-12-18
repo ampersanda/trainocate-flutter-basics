@@ -44,23 +44,22 @@ class CartScreen extends ConsumerWidget {
 
       body: cart.isEmpty
           ? Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Lottie.asset(
-              'assets/images/empty.json',
-              width: 220,
-              height: 220,
-              fit: BoxFit.contain,
-            ),
-            const SizedBox(height: 12),
-            const Text('Keranjangmu masih kosong'),
-          ],
-        ),
-      )
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Lottie.asset(
+                    'assets/images/empty.json',
+                    width: 220,
+                    height: 220,
+                    fit: BoxFit.contain,
+                  ),
+                  const SizedBox(height: 12),
+                  const Text('Keranjangmu masih kosong'),
+                ],
+              ),
+            )
           : ListView.separated(
-
-      itemCount: cart.length,
+              itemCount: cart.length,
               separatorBuilder: (_, _) =>
                   const Divider(thickness: 8, color: Color(0xFFF0F3F7)),
               itemBuilder: (context, i) {
