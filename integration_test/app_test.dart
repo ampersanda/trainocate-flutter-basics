@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:teaching/main.dart' as app;
 import 'package:teaching/widgets/cart_button.dart';
+import 'package:teaching/screens/cart_screen.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -31,6 +32,6 @@ void main() {
     await tester.pumpAndSettle();
 
     // 4. Pastikan kita berada di halaman Keranjang
-    expect(find.text('Keranjang'), findsOneWidget);
+    expect(find.byType(CartScreen), findsOneWidget);
   });
 }
