@@ -35,11 +35,8 @@ class CustomAppBar extends ConsumerWidget implements PreferredSizeWidget {
                 icon: const Icon(Ionicons.language_outline),
                 tooltip: AppLocalizations.of(context)!.switchLanguage,
                 onPressed: () async {
-                  // The language now on screen: the chosen one, or the
-                  // browser's when nothing was chosen yet.
-                  final current =
-                      ref.read(localeProvider)?.languageCode ??
-                      Localizations.localeOf(context).languageCode;
+                  // The language now on screen, chosen or from the browser.
+                  final current = Localizations.localeOf(context).languageCode;
 
                   // Waits until the dialog closes: a language code on Save,
                   // null on Cancel or a tap outside.
