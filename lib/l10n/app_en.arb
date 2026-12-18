@@ -23,6 +23,14 @@
         "type": "String"
       }
     }
+  },
+  "buildLabel": "build {sha}",
+  "@buildLabel": {
+    "description": "Small grey line in the cart: which commit is live",
+    "placeholders": {
+      "sha": {
+        "type": "String"
+      }
+    }
   }
 }
-

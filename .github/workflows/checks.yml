@@ -47,7 +47,11 @@ jobs:
           cache: true
       - run: flutter pub get
       # the site lives at ampersanda.github.io/trainocate-flutter-basics/
-      - run: flutter build web --release --base-href /trainocate-flutter-basics/
+      # GIT_SHA lets the app show which commit is live (lib/shared/build_info.dart)
+      - run: >
+          flutter build web --release
+          --base-href /trainocate-flutter-basics/
+          --dart-define=GIT_SHA=${{ github.sha }}
       - uses: actions/upload-pages-artifact@v4
         with:
           path: build/web

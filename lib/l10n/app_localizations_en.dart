@@ -35,4 +35,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String removeProduct(String productName) {
     return 'Remove $productName from cart?';
   }
+
+  @override
+  String buildLabel(String sha) {
+    return 'build $sha';
+  }
 }

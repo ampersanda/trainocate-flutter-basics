@@ -35,4 +35,9 @@ class AppLocalizationsId extends AppLocalizations {
   String removeProduct(String productName) {
     return 'Hapus $productName dari keranjang?';
   }
+
+  @override
+  String buildLabel(String sha) {
+    return 'build $sha';
+  }
 }

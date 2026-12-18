@@ -142,6 +142,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove {productName} from cart?'**
   String removeProduct(String productName);
+
+  /// Small grey line in the cart: which commit is live
+  ///
+  /// In en, this message translates to:
+  /// **'build {sha}'**
+  String buildLabel(String sha);
 }
 
 class _AppLocalizationsDelegate
