@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 const shopGreen = Color(0xFF00AA5B);
 const shopMint = Color(0xFFD3F3E2);
