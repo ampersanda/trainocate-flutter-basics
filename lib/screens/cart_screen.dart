@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_ionicons/flutter_ionicons.dart';
 import 'package:teaching/models/product.dart';
 import 'package:teaching/providers/cart.dart';
+import 'package:teaching/shared/build_info.dart';
 import 'package:teaching/theme.dart';
 import 'package:teaching/widgets/price_tag.dart';
 import 'package:teaching/widgets/animated_cart_total.dart';
@@ -44,23 +45,22 @@ class CartScreen extends ConsumerWidget {
 
       body: cart.isEmpty
           ? Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Lottie.asset(
-              'assets/images/empty.json',
-              width: 220,
-              height: 220,
-              fit: BoxFit.contain,
-            ),
-            const SizedBox(height: 12),
-            const Text('Keranjangmu masih kosong'),
-          ],
-        ),
-      )
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Lottie.asset(
+                    'assets/images/empty.json',
+                    width: 220,
+                    height: 220,
+                    fit: BoxFit.contain,
+                  ),
+                  const SizedBox(height: 12),
+                  const Text('Keranjangmu masih kosong'),
+                ],
+              ),
+            )
           : ListView.separated(
-
-      itemCount: cart.length,
+              itemCount: cart.length,
               separatorBuilder: (_, _) =>
                   const Divider(thickness: 8, color: Color(0xFFF0F3F7)),
               itemBuilder: (context, i) {
@@ -101,23 +101,37 @@ class CartScreen extends ConsumerWidget {
           decoration: const BoxDecoration(
             border: Border(top: BorderSide(color: Color(0xFFE5E7E9))),
           ),
-          child: Row(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Text('Total', style: TextStyle(color: Colors.grey)),
-                    AnimatedCartTotal(total: total),
-                  ],
-                ),
+              Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Text(
+                          'Total',
+                          style: TextStyle(color: Colors.grey),
+                        ),
+                        AnimatedCartTotal(total: total),
+                      ],
+                    ),
+                  ),
+                  FilledButton(
+                    onPressed: cart.isEmpty
+                        ? null
+                        : () => Navigator.pushNamed(context, '/checkout'),
+                    child: Text('Beli ($count)'),
+                  ),
+                ],
               ),
-              FilledButton(
-                onPressed: cart.isEmpty
-                    ? null
-                    : () => Navigator.pushNamed(context, '/checkout'),
-                child: Text('Beli ($count)'),
+              const SizedBox(height: 8),
+              // Which commit is live, so the team can tell a merge is deployed.
+              Text(
+                'build $buildId',
+                style: const TextStyle(color: Colors.grey, fontSize: 11),
               ),
             ],
           ),
