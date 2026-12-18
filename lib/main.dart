@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:teaching/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:teaching/models/product.dart';
@@ -26,8 +27,6 @@ Future<void> main() async {
   try {
     if (kIsWeb) {
       databaseFactory = databaseFactoryFfiWeb;
-
-      // throw StateError('Simulated database failure');
     }
 
     final db = CartDatabase();
