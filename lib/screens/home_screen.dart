@@ -7,6 +7,7 @@ import 'package:teaching/theme.dart';
 import 'package:teaching/widgets/category_header.dart';
 import 'package:teaching/widgets/price_tag.dart';
 import 'package:teaching/widgets/custom_app_bar.dart';
+import 'package:teaching/providers/cart.dart';
 
 /// A ConsumerWidget is a StatelessWidget that also gets a `ref`,
 /// so it can read providers.
@@ -87,23 +88,32 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-class _GridItem extends StatelessWidget {
+
+class _GridItem extends ConsumerWidget {
   const _GridItem({required this.product});
 
   final Product product;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final inCart = ref.watch(
+      cartProvider.select((cart) => cart.containsKey(product)),
+    );
+
     return Card(
       margin: EdgeInsets.zero,
       color: Colors.white,
       elevation: 1,
       clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(8),
+      ),
       child: InkWell(
-        onTap: () =>
-            Navigator.pushNamed(context, '/product', arguments: product),
-        // Touch and hold.
+        onTap: () => Navigator.pushNamed(
+          context,
+          '/product',
+          arguments: product,
+        ),
         onLongPress: () => ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('${product.title} disimpan ke wishlist')),
         ),
@@ -114,11 +124,12 @@ class _GridItem extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  // Same tag as on the detail page: Flutter flies the image
-                  // from this card to the top of the detail page.
                   Hero(
                     tag: 'product-${product.id}',
-                    child: Image.network(product.image, fit: BoxFit.cover),
+                    child: Image.network(
+                      product.image,
+                      fit: BoxFit.cover,
+                    ),
                   ),
                   if (product.discount > 0)
                     Positioned(
@@ -158,11 +169,44 @@ class _GridItem extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  PriceTag(product: product),
+                  Row(
+                    children: [
+                      Expanded(child: PriceTag(product: product)),
+                      IconButton(
+                        tooltip: inCart ? 'Hapus dari keranjang' : 'Tambah ke keranjang',
+                        onPressed: () {
+                          final cart = ref.read(cartProvider.notifier);
+
+                          if (inCart) {
+                            cart.remove(product);
+                          } else {
+                            cart.add(product);
+                          }
+                        },
+                        icon: AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 250),
+                          child: inCart
+                              ? const Icon(
+                            Ionicons.checkmark,
+                            key: ValueKey('tick'),
+                            color: Colors.green,
+                          )
+                              : const Icon(
+                            Ionicons.add,
+                            key: ValueKey('add'),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                   Row(
                     spacing: 4,
                     children: [
-                      const Icon(Ionicons.star, size: 16, color: Colors.amber),
+                      const Icon(
+                        Ionicons.star,
+                        size: 16,
+                        color: Colors.amber,
+                      ),
                       Text('${product.rating}'),
                       Text(
                         '•  ${product.sold} terjual',
