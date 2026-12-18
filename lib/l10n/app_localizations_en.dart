@@ -40,4 +40,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String buildLabel(String sha) {
     return 'build $sha';
   }
+
+  @override
+  String get switchLanguage => 'Switch language';
+
+  @override
+  String get languageChanged => 'Language: English';
+
+  @override
+  String get chooseLanguage => 'Choose language';
+
+  @override
+  String get save => 'Save';
 }

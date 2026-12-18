@@ -148,6 +148,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'build {sha}'**
   String buildLabel(String sha);
+
+  /// Tooltip of the language button in the home app bar
+  ///
+  /// In en, this message translates to:
+  /// **'Switch language'**
+  String get switchLanguage;
+
+  /// SnackBar after the language button is tapped
+  ///
+  /// In en, this message translates to:
+  /// **'Language: English'**
+  String get languageChanged;
+
+  /// Title of the language dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Choose language'**
+  String get chooseLanguage;
+
+  /// Button that applies the chosen language
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
 }
 
 class _AppLocalizationsDelegate

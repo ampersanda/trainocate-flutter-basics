@@ -32,5 +32,21 @@
         "type": "String"
       }
     }
+  },
+  "switchLanguage": "Switch language",
+  "@switchLanguage": {
+    "description": "Tooltip of the language button in the home app bar"
+  },
+  "languageChanged": "Language: English",
+  "@languageChanged": {
+    "description": "SnackBar after the language button is tapped"
+  },
+  "chooseLanguage": "Choose language",
+  "@chooseLanguage": {
+    "description": "Title of the language dialog"
+  },
+  "save": "Save",
+  "@save": {
+    "description": "Button that applies the chosen language"
   }
 }

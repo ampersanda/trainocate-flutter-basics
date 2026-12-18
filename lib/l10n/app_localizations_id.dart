@@ -40,4 +40,16 @@ class AppLocalizationsId extends AppLocalizations {
   String buildLabel(String sha) {
     return 'build $sha';
   }
+
+  @override
+  String get switchLanguage => 'Ganti bahasa';
+
+  @override
+  String get languageChanged => 'Bahasa: Indonesia';
+
+  @override
+  String get chooseLanguage => 'Pilih bahasa';
+
+  @override
+  String get save => 'Simpan';
 }
