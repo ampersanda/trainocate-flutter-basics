@@ -11,6 +11,7 @@ class LocaleNotifier extends Notifier<Locale?> {
 
   /// Indonesian becomes English, anything else (English or the browser
   /// default) becomes Indonesian. So from the start: id, en, id, en, ...
+  /// The dialog uses [set], so only the tests call this now.
   void toggle() {
     state = state?.languageCode == 'id'
         ? const Locale('en')
