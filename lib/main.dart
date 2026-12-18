@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:teaching/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:teaching/models/product.dart';
 import 'package:teaching/screens/address_screen.dart';
@@ -8,11 +9,9 @@ import 'package:teaching/screens/home_screen.dart';
 import 'package:teaching/screens/order_success_screen.dart';
 import 'package:teaching/screens/product_detail_screen.dart';
 import 'package:teaching/theme.dart';
-
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:sqflite/sqflite.dart';
 import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart';
-
 import 'package:teaching/features/cart/cart_database.dart';
 import 'package:teaching/providers/cart.dart';
 
@@ -57,6 +56,9 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Toko Pas',
       theme: shopTheme,
+
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       initialRoute: '/',
       routes: {
         '/': (_) => const HomeScreen(),
