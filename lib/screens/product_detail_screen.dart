@@ -7,6 +7,7 @@ import 'package:teaching/theme.dart';
 import 'package:teaching/widgets/cart_button.dart';
 import 'package:teaching/widgets/price_tag.dart';
 import 'package:teaching/features/share/share_product.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 class ProductDetailScreen extends ConsumerWidget {
   const ProductDetailScreen({super.key, required this.product});
@@ -108,10 +109,15 @@ class ProductDetailScreen extends ConsumerWidget {
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
-          child: FilledButton(
-            onPressed: () => _addToCart(context, ref),
-            child: const Text('+ Keranjang'),
-          ),
+          child: Theme.of(context).platform == TargetPlatform.iOS
+              ? CupertinoButton.filled(
+                  onPressed: () => _addToCart(context, ref),
+                  child: const Text('+ Keranjang'),
+                )
+              : FilledButton(
+                  onPressed: () => _addToCart(context, ref),
+                  child: const Text('+ Keranjang'),
+                ),
         ),
       ),
     );

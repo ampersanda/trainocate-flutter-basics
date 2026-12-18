@@ -49,6 +49,7 @@ class CartScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.cart)),
 
+
       body: cart.isEmpty
           ? Center(
         child: Column(
@@ -61,7 +62,7 @@ class CartScreen extends ConsumerWidget {
               fit: BoxFit.contain,
             ),
             const SizedBox(height: 12),
-        Text(l10n.emptyCart),
+            Text(l10n.emptyCart),
           ],
         ),
       )

@@ -88,7 +88,6 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-
 class _GridItem extends ConsumerWidget {
   const _GridItem({required this.product});
 
@@ -105,15 +104,10 @@ class _GridItem extends ConsumerWidget {
       color: Colors.white,
       elevation: 1,
       clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(8),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       child: InkWell(
-        onTap: () => Navigator.pushNamed(
-          context,
-          '/product',
-          arguments: product,
-        ),
+        onTap: () =>
+            Navigator.pushNamed(context, '/product', arguments: product),
         onLongPress: () => ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('${product.title} disimpan ke wishlist')),
         ),
@@ -126,10 +120,7 @@ class _GridItem extends ConsumerWidget {
                 children: [
                   Hero(
                     tag: 'product-${product.id}',
-                    child: Image.network(
-                      product.image,
-                      fit: BoxFit.cover,
-                    ),
+                    child: Image.network(product.image, fit: BoxFit.cover),
                   ),
                   if (product.discount > 0)
                     Positioned(
@@ -173,7 +164,9 @@ class _GridItem extends ConsumerWidget {
                     children: [
                       Expanded(child: PriceTag(product: product)),
                       IconButton(
-                        tooltip: inCart ? 'Hapus dari keranjang' : 'Tambah ke keranjang',
+                        tooltip: inCart
+                            ? 'Hapus dari keranjang'
+                            : 'Tambah ke keranjang',
                         onPressed: () {
                           final cart = ref.read(cartProvider.notifier);
 
@@ -187,14 +180,11 @@ class _GridItem extends ConsumerWidget {
                           duration: const Duration(milliseconds: 250),
                           child: inCart
                               ? const Icon(
-                            Ionicons.checkmark,
-                            key: ValueKey('tick'),
-                            color: Colors.green,
-                          )
-                              : const Icon(
-                            Ionicons.add,
-                            key: ValueKey('add'),
-                          ),
+                                  Ionicons.checkmark,
+                                  key: ValueKey('tick'),
+                                  color: Colors.green,
+                                )
+                              : const Icon(Ionicons.add, key: ValueKey('add')),
                         ),
                       ),
                     ],
@@ -202,11 +192,7 @@ class _GridItem extends ConsumerWidget {
                   Row(
                     spacing: 4,
                     children: [
-                      const Icon(
-                        Ionicons.star,
-                        size: 16,
-                        color: Colors.amber,
-                      ),
+                      const Icon(Ionicons.star, size: 16, color: Colors.amber),
                       Text('${product.rating}'),
                       Text(
                         '•  ${product.sold} terjual',
