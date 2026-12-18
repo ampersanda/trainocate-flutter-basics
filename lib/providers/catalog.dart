@@ -14,8 +14,8 @@ final categoriesProvider = Provider<List<CategoryItem>>(
   ],
 );
 
-/// The products in the grid. Random each launch, stable while the app runs,
-/// because a provider builds its value once and keeps it.
+/// Demo products generated deterministically by ID.
+/// Product data remains consistent across application launches.
 final productsProvider = Provider<List<Product>>(
   (ref) => List.generate(20, (i) => Product.random(i + 1)),
 );
