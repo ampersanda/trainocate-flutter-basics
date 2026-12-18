@@ -1,0 +1,36 @@
+
+
+{
+  "@@locale": "en",
+  "cart": "Cart",
+  "emptyCart": "Your cart is empty",
+  "deleteItemQuestion": "Remove item?",
+  "cancel": "Cancel",
+  "delete": "Remove",
+  "total": "Total",
+  "buy": "Buy ({count})",
+  "@buy": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "removeProduct": "Remove {productName} from cart?",
+  "@removeProduct": {
+    "placeholders": {
+      "productName": {
+        "type": "String"
+      }
+    }
+  },
+  "buildLabel": "build {sha}",
+  "@buildLabel": {
+    "description": "Small grey line in the cart: which commit is live",
+    "placeholders": {
+      "sha": {
+        "type": "String"
+      }
+    }
+  }
+}
