@@ -47,11 +47,6 @@ void main() {
 
     expect(
       container.read(cartProvider)[product],
-      isNotNull,
-      reason: 'one tap on the list removed all 3 from the cart',
-    );
-    expect(
-      container.read(cartProvider)[product],
       4,
       reason: 'the grid button adds one more',
     );
