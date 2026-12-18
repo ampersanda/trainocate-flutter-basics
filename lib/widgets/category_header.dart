@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:teaching/models/category_item.dart';
 
 class CategoryHeader extends StatelessWidget {
