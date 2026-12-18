@@ -164,18 +164,12 @@ class _GridItem extends ConsumerWidget {
                     children: [
                       Expanded(child: PriceTag(product: product)),
                       IconButton(
-                        tooltip: inCart
-                            ? 'Hapus dari keranjang'
-                            : 'Tambah ke keranjang',
-                        onPressed: () {
-                          final cart = ref.read(cartProvider.notifier);
-
-                          if (inCart) {
-                            cart.remove(product);
-                          } else {
-                            cart.add(product);
-                          }
-                        },
+                        // The button only adds (#37). The tick shows the product
+                        // is in the cart; removing happens on the cart screen,
+                        // where a dialog asks first.
+                        tooltip: 'Tambah ke keranjang',
+                        onPressed: () =>
+                            ref.read(cartProvider.notifier).add(product),
                         icon: AnimatedSwitcher(
                           duration: const Duration(milliseconds: 250),
                           child: inCart
