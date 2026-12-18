@@ -14,6 +14,7 @@ import 'package:sqflite/sqflite.dart';
 import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart';
 import 'package:teaching/features/cart/cart_database.dart';
 import 'package:teaching/providers/cart.dart';
+import 'package:teaching/providers/locale.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -46,16 +47,19 @@ Future<void> main() async {
   );
 }
 
-class MyApp extends StatelessWidget {
+/// A ConsumerWidget so it can watch the chosen language.
+class MyApp extends ConsumerWidget {
   const MyApp({super.key, this.cartStorageUnavailable = false});
 
   final bool cartStorageUnavailable;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp(
       title: 'Toko Pas',
       theme: shopTheme,
+      // null follows the browser; the app bar button sets id or en.
+      locale: ref.watch(localeProvider),
 
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,

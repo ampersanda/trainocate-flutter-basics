@@ -23,5 +23,9 @@
       }
     }
   },
-  "buildLabel": "build {sha}"
+  "buildLabel": "build {sha}",
+  "switchLanguage": "Ganti bahasa",
+  "languageChanged": "Bahasa: Indonesia",
+  "chooseLanguage": "Pilih bahasa",
+  "save": "Simpan"
 }
