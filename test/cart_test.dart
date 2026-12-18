@@ -4,6 +4,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:teaching/models/product.dart';
 import 'package:teaching/providers/cart.dart';
 
+const mug = Product(
+  id: 1,
+  title: 'Mug',
+  price: 2.5,
+  description: '',
+  image: '',
+);
+
 void main() {
   test('adding the same product twice creates one row with quantity 2', () {
     final container = ProviderContainer.test();
