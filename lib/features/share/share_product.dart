@@ -16,10 +16,7 @@ Future<bool> shareProduct(Product product) async {
 
   // Periksa apakah browser mendukung fitur Share.
   if (navigator.has('share')) {
-    final data = web.ShareData(
-      title: product.title,
-      url: url,
-    );
+    final data = web.ShareData(title: product.title, url: url);
 
     try {
       await navigator.share(data).toDart;
@@ -30,10 +27,7 @@ Future<bool> shareProduct(Product product) async {
   }
 
   // Jika browser tidak mendukung Share, salin link.
-  await Clipboard.setData(
-    ClipboardData(text: url),
-  );
+  await Clipboard.setData(ClipboardData(text: url));
 
   return true;
 }
-
