@@ -14,6 +14,7 @@ import 'package:sqflite/sqflite.dart';
 import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart';
 import 'package:teaching/features/cart/cart_database.dart';
 import 'package:teaching/providers/cart.dart';
+import 'package:teaching/providers/catalog.dart';
 import 'package:teaching/providers/locale.dart';
 
 Future<void> main() async {
@@ -71,13 +72,26 @@ class MyApp extends ConsumerWidget {
         '/address': (_) => const AddressScreen(),
         '/success': (_) => const OrderSuccessScreen(),
       },
-      // '/product' needs a Product, so it is built here from the arguments.
+      // '/product' needs a Product, so it is built here from the arguments or route name.
       onGenerateRoute: (settings) {
-        if (settings.name != '/product') return null;
+        Product? product;
 
-        final product = settings.arguments;
+        final name = settings.name ?? '';
+        if (name.startsWith('/product/')) {
+          final idString = name.substring('/product/'.length);
+          final id = int.tryParse(idString);
+          if (id != null) {
+            final products = ref.read(productsProvider);
+            product = products.where((p) => p.id == id).firstOrNull;
+          }
+        } else if (name == '/product') {
+          final productArg = settings.arguments;
+          if (productArg is Product) {
+            product = productArg;
+          }
+        }
 
-        if (product is! Product) {
+        if (product == null) {
           return MaterialPageRoute<void>(
             settings: const RouteSettings(name: '/'),
             builder: (_) => const HomeScreen(),
@@ -85,8 +99,11 @@ class MyApp extends ConsumerWidget {
         }
 
         return MaterialPageRoute<void>(
-          settings: settings,
-          builder: (_) => ProductDetailScreen(product: product),
+          settings: RouteSettings(
+            name: '/product/${product.id}',
+            arguments: product,
+          ),
+          builder: (_) => ProductDetailScreen(product: product!),
         );
       },
       // On a wide browser window the shop stays phone-sized, centred.

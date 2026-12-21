@@ -10,7 +10,10 @@ import 'package:teaching/models/product.dart';
 /// Returns true when the browser has no share sheet and the link was copied
 /// to the clipboard instead, so the caller can show a SnackBar.
 Future<bool> shareProduct(Product product) async {
-  final url = Uri.base.removeFragment().toString();
+  final url = Uri.base
+      .removeFragment()
+      .resolve('#/product/${product.id}')
+      .toString();
 
   final navigator = web.window.navigator;
 
