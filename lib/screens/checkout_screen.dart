@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_ionicons/flutter_ionicons.dart';
 import 'package:teaching/providers/cart.dart';
 import 'package:teaching/theme.dart';
+import 'package:teaching/l10n/app_localizations.dart';
 
 class CheckoutScreen extends ConsumerStatefulWidget {
   const CheckoutScreen({super.key});
@@ -38,6 +39,11 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
   }
 
   void _placeOrder() {
+    if (ref.read(cartCountProvider) == 0 ||
+        _deliveryDate == null ||
+        _address == null) {
+      return;
+    }
     ref.read(cartProvider.notifier).clear();
     // Open /success and drop every route above Home, so Back goes to Home.
     Navigator.pushNamedAndRemoveUntil(
@@ -50,43 +56,55 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final total = ref.watch(cartTotalProvider);
+    final count = ref.watch(cartCountProvider);
+    final isEmpty = count == 0;
     final date = _deliveryDate;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Pengiriman')),
-      body: ListView(
-        children: [
-          ListTile(
-            title: const Text('Total belanja'),
-            trailing: Text(
-              rupiah(total),
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+      body: isEmpty
+          ? Center(child: Text(l10n.emptyCart))
+          : ListView(
+              children: [
+                ListTile(
+                  title: const Text('Total belanja'),
+                  trailing: Text(
+                    rupiah(total),
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                ListTile(
+                  leading: const Icon(Ionicons.calendar_outline),
+                  title: const Text('Tanggal kirim'),
+                  subtitle: Text(
+                    date == null
+                        ? 'Pilih tanggal'
+                        : MaterialLocalizations.of(
+                            context,
+                          ).formatMediumDate(date),
+                  ),
+                  onTap: _pickDate,
+                ),
+                ListTile(
+                  leading: const Icon(Ionicons.location_outline),
+                  title: const Text('Alamat'),
+                  subtitle: Text(_address ?? 'Isi alamat'),
+                  onTap: _editAddress,
+                ),
+              ],
             ),
-          ),
-          ListTile(
-            leading: const Icon(Ionicons.calendar_outline),
-            title: const Text('Tanggal kirim'),
-            subtitle: Text(
-              date == null
-                  ? 'Pilih tanggal'
-                  : MaterialLocalizations.of(context).formatMediumDate(date),
-            ),
-            onTap: _pickDate,
-          ),
-          ListTile(
-            leading: const Icon(Ionicons.location_outline),
-            title: const Text('Alamat'),
-            subtitle: Text(_address ?? 'Isi alamat'),
-            onTap: _editAddress,
-          ),
-        ],
-      ),
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: FilledButton(
-            onPressed: date == null || _address == null ? null : _placeOrder,
+            onPressed: isEmpty || date == null || _address == null
+                ? null
+                : _placeOrder,
             child: const Text('Bayar'),
           ),
         ),
