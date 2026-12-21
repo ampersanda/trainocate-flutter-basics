@@ -15,6 +15,7 @@ class CheckoutScreen extends ConsumerStatefulWidget {
 class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
   DateTime? _deliveryDate;
   String? _address;
+  bool _ordered = false;
 
   Future<void> _editAddress() async {
     // Send the current address as arguments, wait for the new one from pop.
@@ -44,6 +45,8 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
         _address == null) {
       return;
     }
+    // Keep the form on screen while the success page slides in.
+    _ordered = true;
     ref.read(cartProvider.notifier).clear();
     // Open /success and drop every route above Home, so Back goes to Home.
     Navigator.pushNamedAndRemoveUntil(
@@ -59,7 +62,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
     final l10n = AppLocalizations.of(context)!;
     final total = ref.watch(cartTotalProvider);
     final count = ref.watch(cartCountProvider);
-    final isEmpty = count == 0;
+    final isEmpty = count == 0 && !_ordered;
     final date = _deliveryDate;
 
     return Scaffold(

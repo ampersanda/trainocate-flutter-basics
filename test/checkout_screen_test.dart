@@ -133,6 +133,12 @@ void main() {
     expect(tester.widget<FilledButton>(payFinder).onPressed, isNotNull);
 
     await tester.tap(payFinder);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+
+    // The success page is still sliding in over the checkout form.
+    expect(find.text('Keranjangmu masih kosong'), findsNothing);
+
     await tester.pumpAndSettle();
 
     expect(find.text('Order success'), findsOneWidget);

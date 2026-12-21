@@ -86,9 +86,9 @@ class MyApp extends ConsumerWidget {
           }
         } else if (name == '/product') {
           final productArg = settings.arguments;
-          if (productArg is Product) {
-            product = productArg;
-          }
+          // Null lets Flutter skip '/product' when it opens '/product/7'.
+          if (productArg is! Product) return null;
+          product = productArg;
         }
 
         if (product == null) {

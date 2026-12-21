@@ -45,4 +45,21 @@ void main() {
 
     expect(find.byType(HomeScreen), findsOneWidget);
   });
+
+  testWidgets('opening a shared link puts Home on the stack once', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    tester.platformDispatcher.defaultRouteNameTestValue = '/product/7';
+    addTearDown(tester.platformDispatcher.clearDefaultRouteNameTestValue);
+
+    await tester.pumpWidget(const ProviderScope(child: MyApp()));
+    await tester.pumpAndSettle();
+    tester.takeException();
+
+    expect(find.byType(ProductDetailScreen), findsOneWidget);
+    expect(find.byType(HomeScreen, skipOffstage: false), findsOneWidget);
+  });
 }
