@@ -81,9 +81,7 @@ class MyApp extends ConsumerWidget {
           final idString = name.substring('/product/'.length);
           final id = int.tryParse(idString);
           if (id != null) {
-            final container = ProviderContainer();
-            final products = container.read(productsProvider);
-            container.dispose();
+            final products = ref.read(productsProvider);
             product = products.where((p) => p.id == id).firstOrNull;
           }
         } else if (name == '/product') {
@@ -101,7 +99,10 @@ class MyApp extends ConsumerWidget {
         }
 
         return MaterialPageRoute<void>(
-          settings: RouteSettings(name: '/product/${product.id}', arguments: product),
+          settings: RouteSettings(
+            name: '/product/${product.id}',
+            arguments: product,
+          ),
           builder: (_) => ProductDetailScreen(product: product!),
         );
       },
